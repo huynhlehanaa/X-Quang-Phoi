@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="805" viewBox="0 0 1040 805" role="img">
+  <title>Contrast-Gated Coordinate Attention</title>
+  <desc>Các phép biến đổi và luồng đặc trưng trong khối.</desc>
+  <defs>
+    <marker id="arrow52677A" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 3.5 L 0 7 Z" fill="#52677A" />
+    </marker>
+    <marker id="arrow6943A2" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 3.5 L 0 7 Z" fill="#6943A2" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="805" fill="#FFFFFF" />
+  <g id="heading">
+    <text x="39" y="50.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="34" fill="#6943A2" font-weight="700">Contrast-Gated Coordinate Attention</text>
+  </g>
+  <g id="subtitle">
+    <text x="40" y="93.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#4A6074" font-weight="400">Cải tiến của đề tài · Cổng trộn mean/max và tích chập ngữ cảnh dọc trục</text>
+  </g>
+  <polyline points="40,119 1000,119" fill="none" stroke="#CAD7E2" stroke-width="1.7" stroke-linejoin="round" />
+  <g id="U">
+    <rect x="362" y="142" width="316" height="45" rx="9" fill="#F7FAFC" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="520.0" y="164.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#182A3D" font-weight="700">Đầu vào  U · C × H × W</text>
+  </g>
+  <g id="pool_h">
+    <rect x="60" y="225" width="420" height="99" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="270.0" y="243.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#6943A2" font-weight="700">Gom theo W · giữ H</text>
+    <text x="270.0" y="266.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">u_h = Mean theo W   ·   v_h = Max theo W</text>
+    <text x="270.0" y="287.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">g_h = σ(b_h + s_h·tanh(v_h − u_h))</text>
+    <text x="270.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">z_h = u_h + g_h(v_h − u_h)   ·   C × H × 1</text>
+  </g>
+  <g id="pool_w">
+    <rect x="560" y="225" width="420" height="99" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="770.0" y="243.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#6943A2" font-weight="700">Gom theo H · giữ W</text>
+    <text x="770.0" y="266.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">u_w = Mean theo H   ·   v_w = Max theo H</text>
+    <text x="770.0" y="287.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">g_w = σ(b_w + s_w·tanh(v_w − u_w))</text>
+    <text x="770.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">z_w = u_w + g_w(v_w − u_w)   ·   C × 1 × W</text>
+  </g>
+  <g id="shared">
+    <rect x="249" y="359" width="542" height="79" rx="9" fill="#F7FAFC" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="520.0" y="376.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#182A3D" font-weight="700">Chuyển trục z_w rồi ghép với z_h</text>
+    <text x="520.0" y="400.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#182A3D" font-weight="700">Conv 1×1 → BN → Hardswish</text>
+    <text x="520.0" y="422.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">M = max(8, floor(C/32)) kênh · tách lại theo H và W</text>
+  </g>
+  <g id="map_h">
+    <rect x="60" y="474" width="420" height="78" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="270.0" y="492.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#6943A2" font-weight="700">Nhánh H</text>
+    <text x="270.0" y="514.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">D_h ← D_h + DWConv1D(D_h, kernel 3)</text>
+    <text x="270.0" y="535.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">Conv 1×1 → sigmoid → a_h   ·   C × H × 1</text>
+  </g>
+  <polyline points="520.0,187 520,206 270,206 270.0,225" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <polyline points="270.0,324 270,344 520,344" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="520.0,438 520,456 270,456 270.0,474" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <polyline points="270.0,552 270,571 520,571" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" />
+  <g id="map_w">
+    <rect x="560" y="474" width="420" height="78" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="770.0" y="492.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#6943A2" font-weight="700">Nhánh W</text>
+    <text x="770.0" y="514.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">D_w ← D_w + DWConv1D(D_w, kernel 3)</text>
+    <text x="770.0" y="535.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">Conv 1×1 → sigmoid → a_w   ·   C × 1 × W</text>
+  </g>
+  <polyline points="520.0,187 520,206 770,206 770.0,225" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <polyline points="770.0,324 770,344 520,344" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="520.0,438 520,456 770,456 770.0,474" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <polyline points="770.0,552 770,571 520,571" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="520,344 520.0,359" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <g id="Y">
+    <rect x="330" y="588" width="380" height="52" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="520.0" y="614.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#6943A2" font-weight="700">Đầu ra  Y = U × a_h × a_w</text>
+  </g>
+  <polyline points="520,571 520.0,588" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <polyline points="678,164.5 1000,164.5 1000,614 710,614.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#arrow52677A)" />
+  <g id="input_skip">
+    <text x="957.5" y="151.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="700">U</text>
+  </g>
+  <g id="attention_note">
+    <text x="517.5" y="658.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">b và s học riêng theo kênh và trục. DWConv1D chạy riêng trên H và W.</text>
+  </g>
+  <g id="implementation">
+    <text x="40" y="689.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Contrast-Gated CA thuộc thiết kế của đề tài, dựa trên CA [1] và tham khảo mean/max, ngữ cảnh dọc trục [2].</text>
+  </g>
+  <polyline points="40,705 1000,705" fill="none" stroke="#CAD7E2" stroke-width="1.7" stroke-linejoin="round" />
+  <g id="references">
+    <text x="40" y="719.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#182A3D" font-weight="700">Tài liệu tham khảo</text>
+  </g>
+  <g id="ref_1">
+    <a href="https://openaccess.thecvf.com/content/CVPR2021/html/Hou_Coordinate_Attention_for_Efficient_Mobile_Network_Design_CVPR_2021_paper.html" target="_blank" xlink:href="https://openaccess.thecvf.com/content/CVPR2021/html/Hou_Coordinate_Attention_for_Efficient_Mobile_Network_Design_CVPR_2021_paper.html">
+      <text x="40" y="746.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#235D95" font-weight="700">[1] Hou et al. · CVPR 2021</text>
+      <text x="40" y="765.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Coordinate Attention for Efficient Mobile Network Design</text>
+      <text x="40" y="784.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400" />
+    </a>
+  </g>
+  <g id="ref_2">
+    <a href="https://doi.org/10.3390/app13137921" target="_blank" xlink:href="https://doi.org/10.3390/app13137921">
+      <text x="520" y="746.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#235D95" font-weight="700">[2] Jiang et al. · Applied Sciences 2023</text>
+      <text x="520" y="765.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Hippocampus Segmentation Method Applying Coordinate</text>
+      <text x="520" y="784.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Attention Mechanism and Dynamic Convolution Network</text>
+    </a>
+  </g>
+</svg>

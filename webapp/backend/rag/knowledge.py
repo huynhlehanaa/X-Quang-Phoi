@@ -48,6 +48,25 @@ GENERIC_PROMPTS = [
     "Giải thích kết quả dễ hiểu cho bệnh nhân",
 ]
 
+# Cận lâm sàng gợi ý cho TỪNG bệnh (dùng khi hỏi "xét nghiệm gì?"), để câu trả lời bao quát mọi bệnh vượt ngưỡng
+# thay vì lặp lại khung Hướng dẫn (khung đó chỉ theo một nhóm bệnh ưu tiên).
+TESTS_BY_DISEASE = {
+    "Atelectasis": "CT ngực tìm nguyên nhân gây tắc nghẽn; nội soi phế quản nếu nghi dị vật hoặc khối u.",
+    "Cardiomegaly": "Điện tâm đồ, siêu âm tim, định lượng NT-proBNP.",
+    "Consolidation": "Công thức máu, CRP/Procalcitonin, cấy đờm; CT ngực nếu không đáp ứng điều trị.",
+    "Edema": "NT-proBNP, siêu âm tim, khí máu động mạch, chức năng thận và điện giải.",
+    "Effusion": "Siêu âm màng phổi; chọc dò dịch xét nghiệm sinh hóa (tiêu chuẩn Light), tế bào học, vi sinh.",
+    "Emphysema": "Đo chức năng hô hấp (hô hấp ký), CT ngực độ phân giải cao; khí máu nếu SpO2 thấp.",
+    "Fibrosis": "CT ngực độ phân giải cao (HRCT), chức năng hô hấp kèm DLCO, test đi bộ 6 phút.",
+    "Hernia": "CT ngực - bụng để xác định tạng thoát vị và kích thước lỗ thoát vị.",
+    "Infiltration": "Công thức máu, CRP; xét nghiệm đờm (vi khuẩn, AFB); CT ngực nếu tổn thương kéo dài.",
+    "Mass": "CT ngực có thuốc cản quang; nội soi phế quản / sinh thiết theo chỉ định.",
+    "Nodule": "CT ngực (liều thấp) và theo dõi kích thước theo khuyến cáo Fleischner.",
+    "Pleural_Thickening": "CT ngực; khai thác tiền sử lao cũ, phơi nhiễm amiăng.",
+    "Pneumonia": "Công thức máu, CRP/Procalcitonin, cấy đờm và cấy máu; khí máu nếu suy hô hấp.",
+    "Pneumothorax": "Đánh giá khẩn SpO2, dấu hiệu sinh tồn; siêu âm phổi hoặc CT để ước lượng kích thước khoang khí.",
+}
+
 
 def _keys(ctx):
     return {p["key"] for p in ctx.get("positives", [])}
@@ -175,7 +194,10 @@ def build_chat_reply(question: str, ctx: dict | None) -> dict:
         if no_finding:
             text = f"Với kết quả No Finding từ {name}, thường chưa cần xét nghiệm hình ảnh thêm nếu không có triệu chứng; nếu ho kéo dài có thể đo chức năng hô hấp."
         else:
-            text = f"Dựa trên kết quả {name}, các chỉ định cận lâm sàng gợi ý:\n" + "\n".join(f"• {a}" for a in guide["actions"])
+            lines = [f"• {p.get('vi') or p['key']} ({100 * p['prob']:.1f}%): {TESTS_BY_DISEASE[p['key']]}"
+                     for p in ctx.get("positives", []) if p["key"] in TESTS_BY_DISEASE]
+            text = (f"Cận lâm sàng gợi ý cho từng bệnh vượt ngưỡng theo {name}:\n" + "\n".join(lines)
+                    + "\nChỉ định cụ thể do bác sĩ quyết định sau khi thăm khám.")
         return {"text": text, "sources": guide["sources"]}
 
     if "ngoại trú" in q or "nhập viện" in q or "điều trị" in q:

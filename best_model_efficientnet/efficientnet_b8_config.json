@@ -1,0 +1,113 @@
+{
+ "model": {
+  "file": "b7_agcnn_full.h5",
+  "md5": "adaaf13f71418c9cd2e5dcfb527b27ea",
+  "framework": "TensorFlow / Keras 2 (tf_keras), TF_USE_LEGACY_KERAS=1",
+  "run_key": "buoc7_agcnn_grid16_attn",
+  "run_created": "2026-12-12 16:03:51",
+  "test_auc_macro": 0.8310062454359636,
+  "inputs": "17 ảnh 224x224x3: [ảnh toàn phổi] + 16 vùng lưới theo thứ tự hàng trước (trên xuống), trong hàng trái sang phải",
+  "output": "xác suất 14 bệnh (sigmoid), theo thứ tự labels"
+ },
+ "labels": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Consolidation",
+  "Edema",
+  "Effusion",
+  "Emphysema",
+  "Fibrosis",
+  "Hernia",
+  "Infiltration",
+  "Mass",
+  "Nodule",
+  "Pleural_Thickening",
+  "Pneumonia",
+  "Pneumothorax"
+ ],
+ "thresholds": {
+  "Atelectasis": 0.373621,
+  "Cardiomegaly": 0.318545,
+  "Consolidation": 0.347673,
+  "Edema": 0.362133,
+  "Effusion": 0.423085,
+  "Emphysema": 0.377881,
+  "Fibrosis": 0.30844,
+  "Hernia": 0.307977,
+  "Infiltration": 0.365288,
+  "Mass": 0.393448,
+  "Nodule": 0.375529,
+  "Pleural_Thickening": 0.307755,
+  "Pneumonia": 0.220561,
+  "Pneumothorax": 0.349687
+ },
+ "threshold_rule": "chọn trên tập validation, tiêu chí f1; xác suất >= ngưỡng -> dự đoán có bệnh",
+ "preprocess": {
+  "size": 224,
+  "channels": "ảnh xám lặp thành 3 kênh RGB",
+  "scale": "giữ thang 0-255 (KHÔNG chia 255, mô hình tự chuẩn hoá bên trong)",
+  "resize": "ảnh khác 224x224 thì thu nhỏ về 224x224 trước (lúc huấn luyện dùng bộ ảnh đã thu nhỏ sẵn về 224)"
+ },
+ "grid": {
+  "n": 4,
+  "side_frac": 0.4,
+  "side_px": 90,
+  "overlap": "vùng kề chồng nhau một nửa",
+  "boxes_rule": "side = round(0.4*224); x0, y0 = linspace(0, 224 - side, 4) làm tròn; cắt trên ảnh 224 rồi phóng lên 224x224 (bilinear)"
+ },
+ "heatmap": {
+  "heat_weight_local": [
+   0.526128,
+   0.545564,
+   0.507855,
+   0.495863,
+   0.516689,
+   0.491824,
+   0.525718,
+   0.539231,
+   0.517422,
+   0.552829,
+   0.592148,
+   0.518257,
+   0.502974,
+   0.494312
+  ],
+  "heat_weight_global": [
+   0.473872,
+   0.454436,
+   0.492145,
+   0.504137,
+   0.483311,
+   0.508176,
+   0.474282,
+   0.460769,
+   0.482578,
+   0.447171,
+   0.407852,
+   0.481743,
+   0.497026,
+   0.505688
+  ],
+  "outlier_cells_global": [
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "outlier_cells_local": [
+   [
+    5,
+    5
+   ],
+   [
+    6,
+    6
+   ]
+  ],
+  "rule": "wg*n01(msa_concat 6b x W_F,g) + wl*n01(msa_concat vùng cắt x W_F,l), wg/wl = tỉ phần độ lệch chuẩn logit trên validation, làm sạch ô ngoại lai cả hai nhánh"
+ }
+}

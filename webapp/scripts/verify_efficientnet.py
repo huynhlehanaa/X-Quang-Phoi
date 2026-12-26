@@ -59,6 +59,8 @@ def main():
     f_6b = _first(m.dir / "focal_msa" / "pred_test.npy")
     if f_6b is not None:
         refs["toàn cục 6b"] = ("p_global_6b", np.load(f_6b))
+    if m.W_CLS is None:      # nạp từ b7_agcnn_full.h5: không có đầu phân loại riêng của từng nhánh -> chỉ so nhánh gộp
+        refs = {t: v for t, v in refs.items() if v[0] == "p_fused"}
     for tag, (_, ref) in refs.items():
         assert ref.shape == (len(names), len(LABELS)), (tag, ref.shape)
 

@@ -1,7 +1,7 @@
 """Giao diện chung cho mọi mô hình phân loại X-quang ngực.
 
-Muốn thêm ResNet / DenseNet: viết một lớp kế thừa BaseChestModel (cài load() và _predict()),
-rồi thay PlannedModel tương ứng trong registry.py. Frontend tự nhận qua GET /api/models.
+Muốn thêm mô hình: viết một lớp kế thừa BaseChestModel (cài load() và _predict()) — với mô hình PyTorch
+dùng TorchChestModel trong torch_base.py — rồi đăng ký trong registry.py. Frontend tự nhận qua GET /api/models.
 """
 from __future__ import annotations
 
@@ -45,7 +45,9 @@ class BaseChestModel:
     key: str = ""
     display_name: str = ""
     description: str = ""
-    auc_macro: float | None = None   # AUC-ROC macro trên tập test (để hiển thị)
+    auc_macro: float | None = None   # AUC-ROC macro (để hiển thị)
+    auc_split: str = "test"          # AUC trên tập nào: "test" hoặc "validation"
+    threshold_note: str = "ngưỡng dương tính của từng bệnh"   # hiển thị dưới thanh xác suất
 
     def __init__(self):
         self.status = ModelStatus.LOADING
@@ -63,7 +65,7 @@ class BaseChestModel:
 
     def load_safely(self) -> None:
         """Gọi trong luồng nền lúc khởi động: không bao giờ ném lỗi ra ngoài."""
-        missing = [str(p) for p in self.required_files() if not p.is_file()]
+        missing = [str(p) for p in self.required_files() if not p.exists()]   # file hoặc thư mục checkpoint
         if missing:
             self.status = ModelStatus.MISSING_WEIGHTS
             self.missing_files = missing
@@ -106,12 +108,14 @@ class BaseChestModel:
             "message": self.status_message(),
             "description": self.description,
             "auc_macro": self.auc_macro,
+            "auc_split": self.auc_split,
+            "threshold_note": self.threshold_note,
             "missing_files": self.missing_files,
         }
 
 
 class PlannedModel(BaseChestModel):
-    """Chỗ giữ cho mô hình chưa huấn luyện xong (ResNet, DenseNet)."""
+    """Chỗ giữ cho mô hình chưa huấn luyện xong (hiện không dùng; giữ để bổ sung mô hình mới về sau)."""
 
     def __init__(self, key: str, display_name: str, description: str = ""):
         super().__init__()

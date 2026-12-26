@@ -26,22 +26,26 @@
   <style>
     body {
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #F8FAFC;
+      background-color: #F3F5F9;
       color: #0F172A;
       -webkit-font-smoothing: antialiased;
     }
     @media (min-width: 1024px) {
       .studio-layout {
-        height: calc(100vh - 48px);
+        height: calc(100vh - 56px);
         display: grid;
-        grid-template-columns: 60% 40%;
+        grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
         gap: 16px;
-        padding: 14px 18px;
+        padding: 16px 20px;
       }
     }
+    /* Tab của cột trợ lý */
+    .assistant-tab { padding: 0 0 10px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: #64748B; font-weight: 500; transition: color .15s, border-color .15s; }
+    .assistant-tab:hover { color: #0F172A; }
+    .assistant-tab[aria-selected="true"] { color: #0F172A; font-weight: 600; border-color: #0284C7; }
     @media (max-width: 1023px) {
       .studio-layout {
-        min-height: calc(100vh - 48px);
+        min-height: calc(100vh - 56px);
         display: grid;
         grid-template-columns: 1fr;
         gap: 14px;
@@ -76,24 +80,37 @@
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col selection:bg-sky-600/15 selection:text-sky-950">
 
-  <!-- HEADER -->
-  <header class="h-[48px] shrink-0 bg-white border-b border-[#E2E8F0] px-4 sm:px-5 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200/80 flex items-center justify-center text-[#0284C7] shrink-0">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- HEADER: thương hiệu · chọn mô hình · trạng thái + nút phân tích -->
+  <header class="shrink-0 bg-white border-b border-slate-200/80 px-4 sm:px-6 py-2.5 lg:py-0 lg:h-14 flex flex-wrap lg:flex-nowrap items-center gap-x-6 gap-y-2.5">
+    <div class="flex items-center gap-2.5 min-w-0 mr-auto">
+      <div class="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" />
         </svg>
       </div>
-      <span class="font-bold text-[15px] tracking-tight text-slate-900">PneumoAI</span>
-      <span class="hidden sm:inline px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 text-[11px] font-medium text-slate-600">
-        NIH ChestX-ray14
-      </span>
+      <div class="leading-tight min-w-0">
+        <div class="font-bold text-[15px] tracking-tight text-slate-900">PneumoAI</div>
+        <div class="text-[11px] text-slate-500 truncate">X-quang ngực · 14 bệnh NIH ChestX-ray14</div>
+      </div>
     </div>
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-medium text-slate-600 min-w-0">
+
+    <div id="modelSegments" class="order-3 lg:order-none w-full lg:w-[440px] grid grid-cols-3 p-1 rounded-xl bg-slate-100" role="radiogroup" aria-label="Chọn mô hình">
+      <button type="button" data-model="densenet" class="model-segment-btn"></button>
+      <button type="button" data-model="mbranet" class="model-segment-btn"></button>
+      <button type="button" data-model="efficientnet" class="model-segment-btn"></button>
+    </div>
+
+    <div class="flex items-center gap-3 min-w-0 lg:ml-auto">
+      <div class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-500 min-w-0">
         <span id="headerStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
         <span id="headerStatusText" class="truncate">Đang kết nối backend…</span>
       </div>
+      <button id="analyzeXrayBtn" type="button" disabled
+        class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-100 disabled:text-slate-400 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shrink-0">
+        <svg id="analyzeBtnIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+        <svg id="analyzeBtnSpinner" class="hidden w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" class="opacity-25" /><path d="M21 12a9 9 0 0 0-9-9" /></svg>
+        <span id="analyzeBtnLabel">Phân tích</span>
+      </button>
     </div>
   </header>
 
@@ -131,30 +148,37 @@
     </div>
   </div>
 
-  <main class="studio-layout w-full max-w-[1600px] mx-auto min-h-0">
+  <main class="studio-layout w-full max-w-[1680px] mx-auto min-h-0">
 
-    <!-- ===================== CỘT TRÁI ===================== -->
-    <section class="min-w-0 min-h-0 flex flex-col gap-3">
+    <!-- ===================== CỘT TRÁI: MỘT BỀ MẶT = ẢNH + KẾT QUẢ ===================== -->
+    <section class="min-w-0 min-h-0 bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,1fr)]">
 
-      <!-- KHỐI 1: ẢNH X-QUANG -->
-      <div class="flex-1 min-h-[260px] bg-white rounded-2xl border border-[#E2E8F0] shadow-card p-3 flex flex-col">
+      <!-- ẢNH X-QUANG (kích thước cố định, không đổi khi có kết quả) -->
+      <div class="min-w-0 min-h-[360px] lg:min-h-0 p-3 flex flex-col">
         <input id="xrayFileInput" type="file" accept="image/png,image/jpeg,image/jpg" class="hidden" />
 
         <label id="uploadDropzone" for="xrayFileInput"
-          class="flex-1 cursor-pointer rounded-xl border-[1.5px] border-dashed border-slate-300 hover:border-[#0284C7] bg-slate-50/70 hover:bg-sky-50/40 transition-all flex flex-col items-center justify-center p-4 text-center group">
-          <div class="w-11 h-11 rounded-xl bg-white border border-[#E2E8F0] group-hover:border-sky-200 group-hover:text-[#0284C7] text-slate-500 flex items-center justify-center mb-2.5 transition-colors">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          class="flex-1 cursor-pointer rounded-xl border-2 border-dashed border-slate-200 hover:border-sky-400 bg-slate-50 hover:bg-sky-50/50 transition-colors flex flex-col items-center justify-center p-6 text-center group">
+          <div class="w-12 h-12 rounded-2xl bg-white shadow-sm text-sky-600 flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
             </svg>
           </div>
-          <p class="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-[#0284C7] transition-colors">Tải ảnh X-quang ngực lên để bắt đầu chẩn đoán</p>
-          <p class="text-[11px] text-slate-500 mt-1">Kéo thả tệp vào khung này hoặc bấm để chọn từ máy tính (PNG, JPG, JPEG)</p>
+          <p class="text-sm font-semibold text-slate-800">Kéo thả hoặc bấm để tải ảnh X-quang ngực</p>
+          <p class="text-xs text-slate-400 mt-1">PNG, JPG · tối đa 20 MB</p>
         </label>
 
-        <div id="radiologyViewerBox" class="hidden flex-1 relative rounded-xl bg-[#0F172A] overflow-hidden flex items-center justify-center select-none border border-slate-800">
+        <!-- pb-12: chừa chỗ cho thanh công cụ ở đáy để nó không che ảnh -->
+        <div id="radiologyViewerBox" class="hidden flex-1 relative rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center select-none pb-12">
           <div class="absolute top-2.5 left-2.5 right-2.5 z-20 pointer-events-none flex items-start justify-between gap-2">
-            <span id="uploadedFileMetaBadge" class="px-2.5 py-0.5 rounded-md bg-white/10 backdrop-blur-md text-[10px] font-medium text-white/85 truncate max-w-[55%] inline-block">chest_xray.png</span>
-            <span id="heatmapLabelChip" class="hidden px-2.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-300/30 backdrop-blur-md text-[10px] font-medium text-rose-100 truncate max-w-[45%]"></span>
+            <div class="flex items-center gap-1.5 min-w-0 max-w-[60%]">
+              <span id="uploadedFileMetaBadge" class="px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md text-[11px] font-medium text-white/85 truncate min-w-0 inline-block">chest_xray.png</span>
+              <label for="xrayFileInput" title="Chọn ảnh khác" class="pointer-events-auto cursor-pointer shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-md text-[11px] font-medium text-sky-200 hover:text-white transition-colors">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+                <span>Đổi ảnh</span>
+              </label>
+            </div>
+            <span id="heatmapLabelChip" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/25 backdrop-blur-md text-[11px] font-medium text-rose-50 truncate max-w-[45%]"></span>
           </div>
 
           <img id="xrayPreviewImg" src="" alt="Phim X-quang ngực" class="max-h-full max-w-full object-contain transition-all duration-150" style="filter: brightness(100%) invert(0%);" />
@@ -165,7 +189,7 @@
             <div class="w-full h-14 bg-gradient-to-b from-transparent via-sky-400/25 to-sky-300/60 border-b border-sky-300/80 animate-scan-line"></div>
           </div>
 
-          <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-white shadow-lg max-w-[96%] overflow-x-auto thin-scroll">
+          <div class="absolute bottom-2.5 inset-x-0 mx-auto w-max z-20 flex items-center gap-1 2xl:gap-2 px-1.5 2xl:px-3 py-1.5 rounded-full bg-slate-950/80 backdrop-blur-md text-white shadow-lg max-w-[98%] overflow-x-auto thin-scroll">
             <button id="toggleGradcamBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-teal-500/25 text-teal-200 border border-teal-400/40 transition-colors shrink-0">
               <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /></svg>
               <span>Heat map</span>
@@ -179,128 +203,113 @@
               <span>Đảo phim</span>
             </button>
             <div class="w-px h-3.5 bg-white/15 shrink-0"></div>
-            <div class="flex items-center gap-1.5 shrink-0" title="Độ sáng">
+            <div class="flex items-center gap-1 2xl:gap-1.5 shrink-0 pr-1" title="Độ sáng">
               <svg class="w-3.5 h-3.5 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" /></svg>
-              <input id="brightnessSlider" type="range" min="75" max="145" value="100" aria-label="Độ sáng" class="w-14 sm:w-20 viewer-slider" />
+              <input id="brightnessSlider" type="range" min="75" max="145" value="100" aria-label="Độ sáng" class="w-9 2xl:w-16 viewer-slider" />
             </div>
-            <div class="w-px h-3.5 bg-white/15 shrink-0"></div>
-            <label for="xrayFileInput" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-sky-300 hover:text-white hover:bg-white/10 transition-colors shrink-0">
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
-              <span>Đổi ảnh</span>
-            </label>
           </div>
         </div>
       </div>
 
-      <!-- KHỐI 2: CHỌN MÔ HÌNH -->
-      <div class="shrink-0 bg-white rounded-2xl border border-[#E2E8F0] shadow-card px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 flex-1 min-w-0">
-          <span class="text-xs font-semibold text-slate-700 shrink-0">Kiến trúc mô hình:</span>
-          <div id="modelSegments" class="inline-grid grid-cols-3 p-1 rounded-xl bg-slate-100 border border-slate-200/80 w-full sm:max-w-[400px]" role="radiogroup" aria-label="Chọn kiến trúc mô hình">
-            <button type="button" data-model="efficientnet" class="model-segment-btn"></button>
-            <button type="button" data-model="resnet" class="model-segment-btn"></button>
-            <button type="button" data-model="densenet" class="model-segment-btn"></button>
-          </div>
-        </div>
-        <button id="analyzeXrayBtn" type="button" disabled
-          class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#0284C7] hover:bg-sky-700 disabled:bg-slate-100 disabled:text-slate-400 text-white text-xs font-semibold transition-all flex items-center justify-center gap-2 shrink-0">
-          <svg id="analyzeBtnIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
-          <svg id="analyzeBtnSpinner" class="hidden w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" class="opacity-25" /><path d="M21 12a9 9 0 0 0-9-9" /></svg>
-          <span id="analyzeBtnLabel">Phân tích X-quang</span>
-        </button>
-      </div>
+      <!-- KẾT QUẢ: chỉ nhấn mạnh bệnh vượt ngưỡng, các bệnh còn lại thu gọn -->
+      <div class="min-w-0 min-h-0 border-t lg:border-t-0 lg:border-l border-slate-100 flex flex-col">
 
-      <!-- KHỐI 3: KẾT QUẢ -->
-      <div class="shrink-0 bg-white rounded-2xl border border-[#E2E8F0] shadow-card p-3.5 sm:px-4">
-
-        <div id="predictionEmptyState" class="py-6 flex flex-col items-center justify-center text-center">
-          <div class="w-8 h-8 rounded-lg bg-slate-50 border border-[#E2E8F0] text-slate-400 flex items-center justify-center mb-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+        <div id="predictionEmptyState" class="flex-1 flex flex-col items-center justify-center text-center px-6 py-10">
+          <div class="w-10 h-10 rounded-full bg-slate-50 text-slate-300 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
           </div>
-          <p class="text-xs font-medium text-slate-600">Chưa có kết quả phân tích xác suất</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Tải ảnh X-quang ngực ở khung trên và nhấn “Phân tích X-quang” để xem dự đoán.</p>
+          <p class="text-sm font-medium text-slate-600">Chưa có kết quả</p>
+          <p class="text-xs text-slate-400 mt-1 max-w-[220px] leading-relaxed">Tải ảnh lên, kết quả 14 bệnh sẽ hiện ở đây.</p>
         </div>
 
         <!-- Mô hình chưa sẵn sàng / lỗi -->
-        <div id="predictionUnavailableState" class="hidden py-4 flex flex-col items-center justify-center text-center">
-          <div id="unavailableIcon" class="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mb-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="12" y1="7.5" x2="12" y2="12.5" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+        <div id="predictionUnavailableState" class="hidden flex-1 px-6 py-8 flex flex-col items-center justify-center text-center">
+          <div id="unavailableIcon" class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="12" y1="7.5" x2="12" y2="12.5" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
           </div>
-          <p id="unavailableTitle" class="text-xs font-semibold text-slate-800"></p>
-          <p id="unavailableText" class="text-[11px] text-slate-500 mt-1 leading-relaxed max-w-md"></p>
+          <p id="unavailableTitle" class="text-sm font-semibold text-slate-800"></p>
+          <p id="unavailableText" class="text-xs text-slate-500 mt-1 leading-relaxed max-w-sm"></p>
           <ul id="unavailableFiles" class="hidden mt-2 text-[10px] font-mono text-slate-500 text-left max-w-full overflow-x-auto"></ul>
-          <button id="unavailableActionBtn" type="button" class="hidden mt-3 px-3.5 py-1.5 rounded-lg bg-[#0284C7] hover:bg-sky-700 text-white text-xs font-medium transition-colors"></button>
+          <button id="unavailableActionBtn" type="button" class="hidden mt-4 px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium transition-colors"></button>
         </div>
 
-        <div id="predictionResultState" class="hidden space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 shrink-0">Chẩn đoán chính:</span>
-              <span id="primaryDiagnosisText" class="text-xs sm:text-[13px] font-bold text-slate-900 truncate"></span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="primaryConfidenceBadge" class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0284C7] border border-sky-200/80 text-[11px] font-semibold font-mono">0.0%</span>
-              <span id="modelUsedTag" class="text-[11px] font-medium text-slate-400">EfficientNet</span>
-            </div>
+        <div id="predictionResultState" class="hidden flex-1 min-h-0 flex flex-col">
+          <div class="shrink-0 px-5 pt-4 pb-3">
+            <div id="modelUsedTag" class="text-[11px] font-medium text-slate-400 truncate">EfficientNet-B0</div>
+            <div id="primaryDiagnosisText" class="mt-0.5 text-lg font-semibold tracking-tight text-slate-900"></div>
           </div>
-          <div id="top5LabelsContainer" class="space-y-1"></div>
-          <div class="pt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[11px] text-slate-400">
-            <span>Top 5 / 14 nhãn NIH ChestX-ray14 · bấm một bệnh để xem heat map</span>
-            <span>Vạch dọc = ngưỡng F1 riêng từng bệnh</span>
+          <div id="findingsScroll" class="flex-1 min-h-0 max-h-[70vh] lg:max-h-none overflow-y-auto thin-scroll px-3 pb-3">
+            <div id="positiveList" class="space-y-1"></div>
+            <button id="negToggle" type="button" class="mt-2 w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition-colors">
+              <span id="negToggleLabel">Dưới ngưỡng</span>
+              <svg id="negToggleIcon" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div id="negativeList" class="hidden"></div>
           </div>
-          <p class="text-[10px] text-slate-400 leading-snug">Công cụ hỗ trợ nghiên cứu, không thay thế chẩn đoán của bác sĩ.</p>
+          <p class="shrink-0 px-5 py-2.5 border-t border-slate-100 text-[11px] leading-relaxed text-slate-400">
+            <span id="thresholdNote"></span> Kết quả hỗ trợ nghiên cứu, không thay thế bác sĩ.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== CỘT PHẢI: RAG + LLM ===================== -->
-    <section class="min-w-0 min-h-[540px] lg:min-h-0 bg-white rounded-2xl border border-[#E2E8F0] shadow-card flex flex-col overflow-hidden">
-      <div class="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-7 h-7 rounded-lg bg-teal-50 border border-teal-200/80 text-[#0D9488] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
-          </div>
-          <h2 class="text-xs sm:text-[13px] font-bold text-slate-900 truncate">Trợ lý Lâm sàng RAG + LLM</h2>
-        </div>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 text-[10px] font-semibold shrink-0" title="Phần RAG + LLM hiện dùng tri thức viết sẵn; sẽ thay bằng LLM thật">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-          <span>Bản minh hoạ</span>
-        </span>
+    <!-- ===================== CỘT PHẢI: TRỢ LÝ (BÁO CÁO | HỎI ĐÁP) ===================== -->
+    <section class="min-w-0 min-h-[560px] lg:min-h-0 bg-white rounded-2xl border border-slate-200/80 shadow-card flex flex-col overflow-hidden">
+      <div class="shrink-0 px-5 pt-4 flex items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold text-slate-900">Trợ lý lâm sàng</h2>
+        <span id="ragModeBadge" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-medium shrink-0 truncate max-w-[60%]">RAG</span>
+      </div>
+      <div class="shrink-0 px-5 mt-2 border-b border-slate-100 flex gap-6 text-[13px]" role="tablist">
+        <button id="tabReport" type="button" role="tab" class="assistant-tab">Báo cáo</button>
+        <button id="tabChat" type="button" role="tab" class="assistant-tab">
+          <span class="relative">Hỏi đáp<span id="chatDot" class="hidden absolute -right-2.5 -top-0.5 w-1.5 h-1.5 rounded-full bg-sky-500"></span></span>
+        </button>
       </div>
 
-      <div class="lg:h-[52%] shrink-0 border-b border-[#E2E8F0] bg-slate-50/60 p-3.5 sm:px-4 overflow-y-auto thin-scroll flex flex-col">
-        <div id="ragEmptyGuidance" class="my-auto flex flex-col items-center justify-center text-center p-4 rounded-xl bg-white border border-[#E2E8F0]">
-          <div class="w-8 h-8 rounded-lg bg-slate-50 border border-[#E2E8F0] text-slate-400 flex items-center justify-center mb-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+      <!-- BÁO CÁO -->
+      <div id="paneReport" class="flex-1 min-h-0 overflow-y-auto thin-scroll px-5 py-4 flex flex-col">
+        <div id="ragEmptyGuidance" class="my-auto flex flex-col items-center justify-center text-center py-8">
+          <div class="w-10 h-10 rounded-full bg-slate-50 text-slate-300 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
           </div>
-          <p id="ragEmptyTitle" class="text-xs font-semibold text-slate-700">Chưa có phác đồ điều trị được truy xuất</p>
-          <p id="ragEmptyText" class="text-[11px] text-slate-500 mt-1 leading-relaxed max-w-xs">Sau khi phân tích ảnh X-quang bên cột trái, hệ thống sẽ tổng hợp nhận định, hướng xử trí và trích dẫn y khoa tại đây.</p>
+          <p id="ragEmptyTitle" class="text-sm font-medium text-slate-600">Chưa có báo cáo</p>
+          <p id="ragEmptyText" class="text-xs text-slate-400 mt-1 leading-relaxed max-w-xs">Báo cáo nhận định và đề xuất sẽ hiện sau khi phân tích ảnh.</p>
         </div>
 
-        <div id="ragActiveGuidance" class="hidden space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800">Hướng dẫn điều trị &amp; Cận lâm sàng</span>
-            <span id="ragModelBadge" class="text-[10px] font-medium text-slate-400">EfficientNet</span>
+        <div id="ragActiveGuidance" class="hidden space-y-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Nhận định</h3>
+              <span id="ragModelBadge" class="text-[11px] text-slate-400 truncate">EfficientNet</span>
+            </div>
+            <p id="ragClinicalSummary" class="text-[13px] text-slate-700 leading-relaxed"></p>
           </div>
-          <p id="ragClinicalSummary" class="text-xs text-slate-700 leading-relaxed bg-white p-2.5 rounded-xl border border-[#E2E8F0]"></p>
-          <ul id="ragActionBullets" class="space-y-1.5 text-xs text-slate-700"></ul>
-          <div id="ragSourcesBlock" class="pt-1.5 border-t border-slate-200/75 space-y-1.5">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Nguồn tài liệu trích dẫn (bấm để xem)</div>
+          <div id="ragActionsBlock">
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Đề xuất</h3>
+            <ul id="ragActionBullets" class="space-y-2 text-[13px] text-slate-700"></ul>
+          </div>
+          <div id="ragSourcesBlock">
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Nguồn</h3>
             <div id="ragSourceChips" class="flex flex-wrap gap-1.5"></div>
           </div>
+          <button id="askAboutResultBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-sky-700 hover:text-sky-800">
+            Hỏi trợ lý về kết quả này
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+          </button>
         </div>
       </div>
 
-      <div class="flex-1 min-h-0 flex flex-col bg-white">
-        <div id="chatMessagesBox" class="flex-1 min-h-0 overflow-y-auto thin-scroll p-3.5 sm:px-4 space-y-2.5"></div>
-        <div class="px-3.5 sm:px-4 pt-1.5 pb-1 border-t border-slate-100 shrink-0">
-          <div id="quickPromptChips" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-1"></div>
+      <!-- HỎI ĐÁP -->
+      <div id="paneChat" class="hidden flex-1 min-h-0 flex flex-col">
+        <div id="chatMessagesBox" class="flex-1 min-h-0 overflow-y-auto thin-scroll px-5 py-4 space-y-3"></div>
+        <div class="px-5 pt-1 shrink-0">
+          <div id="quickPromptChips" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-1.5"></div>
         </div>
-        <form id="chatSubmitForm" class="p-3 sm:px-4 pt-1 shrink-0">
-          <div class="flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-xl bg-slate-50 border border-[#E2E8F0] focus-within:border-[#0284C7] focus-within:bg-white transition-colors">
-            <input id="chatQuestionInput" type="text" autocomplete="off" placeholder="Hỏi về phác đồ, xét nghiệm hoặc giải thích cho bệnh nhân..." class="flex-1 min-w-0 bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-            <button id="chatSendButton" type="submit" aria-label="Gửi câu hỏi" class="w-7 h-7 rounded-lg bg-[#0284C7] hover:bg-sky-700 text-white flex items-center justify-center transition-colors shrink-0 disabled:opacity-50">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+        <form id="chatSubmitForm" class="px-5 pb-4 pt-1 shrink-0">
+          <div class="flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 focus-within:border-sky-500 focus-within:bg-white transition-colors">
+            <input id="chatQuestionInput" type="text" autocomplete="off" placeholder="Hỏi về kết quả, xét nghiệm…" class="flex-1 min-w-0 bg-transparent text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+            <button id="chatSendButton" type="submit" aria-label="Gửi câu hỏi" class="w-8 h-8 rounded-lg bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center transition-colors shrink-0 disabled:opacity-50">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
             </button>
           </div>
         </form>
@@ -313,8 +322,8 @@
     // 1. HẰNG SỐ & TRẠNG THÁI
     // =========================================================================
     const API = '';   // cùng origin với backend FastAPI
-    const MODEL_ORDER = ['efficientnet', 'resnet', 'densenet'];
-    const MODEL_NAMES = { efficientnet: 'EfficientNet', resnet: 'ResNet', densenet: 'DenseNet' };
+    const MODEL_ORDER = ['densenet', 'mbranet', 'efficientnet'];
+    const MODEL_NAMES = { efficientnet: 'EfficientNet-B0', densenet: 'DenseNet121', mbranet: 'MBRANet' };
     const LABEL_VI = {
       Atelectasis: 'Xẹp phổi', Cardiomegaly: 'Bóng tim to', Consolidation: 'Đông đặc phổi', Edema: 'Phù phổi',
       Effusion: 'Tràn dịch màng phổi', Emphysema: 'Khí phế thũng', Fibrosis: 'Xơ phổi', Hernia: 'Thoát vị hoành',
@@ -325,7 +334,7 @@
     const state = {
       backendOnline: null,     // null = chưa biết, true / false
       models: {},              // key -> info từ /api/models
-      selectedModel: 'efficientnet',
+      selectedModel: 'densenet',
       hasImage: false,
       imageFile: null,
       imageName: '',
@@ -339,7 +348,10 @@
       isAnalyzing: false,
       isReplying: false,
       sources: {},             // key -> nguồn RAG (để mở modal)
-      pollTimer: null
+      pollTimer: null,
+      rag: null,               // trạng thái RAG từ /api/models
+      showNegatives: false,    // mở rộng nhóm "Dưới ngưỡng"
+      tab: 'report'            // tab cột trợ lý: 'report' | 'chat'
     };
 
     const $ = (id) => document.getElementById(id);
@@ -348,6 +360,14 @@
     function modelInfo(key) {
       if (state.backendOnline === false) return { key, name: MODEL_NAMES[key], status: 'offline' };
       return state.models[key] || { key, name: MODEL_NAMES[key], status: state.backendOnline ? 'coming_soon' : 'unknown' };
+    }
+    // "AUC test 0.8310" (auc_split = 'validation' thì hiện "AUC val ...")
+    function aucText(info) {
+      if (!info || !info.auc_macro) return '';
+      return `AUC ${info.auc_split === 'validation' ? 'val' : 'test'} ${Number(info.auc_macro).toFixed(4)}`;
+    }
+    function readyModelNames() {
+      return MODEL_ORDER.filter((k) => modelInfo(k).status === 'ready').map((k) => modelInfo(k).name || MODEL_NAMES[k]);
     }
     function currentResult() {
       const r = state.results[state.selectedModel];
@@ -365,13 +385,17 @@
         state.backendOnline = true;
         state.models = {};
         data.models.forEach((m) => { state.models[m.key] = m; });
+        state.rag = data.rag || null;
       } catch (e) {
         state.backendOnline = false;
       }
       // Mô hình đang nạp -> hỏi lại sau 2 giây
       clearTimeout(state.pollTimer);
-      if (Object.values(state.models).some((m) => m.status === 'loading')) {
+      if (Object.values(state.models).some((m) => m.status === 'loading') || (state.rag && ['idle', 'loading'].includes(state.rag.status))
+          || (state.rag && ['idle', 'loading'].includes(state.rag.llm_status))) {
         state.pollTimer = setTimeout(fetchModels, 2000);
+      } else if (state.rag && state.rag.llm_status === 'error') {
+        state.pollTimer = setTimeout(fetchModels, 15000);   // chờ người dùng mở Ollama
       }
       refreshAll();
       // Ảnh đã tải trong lúc mô hình đang nạp -> phân tích ngay khi mô hình sẵn sàng
@@ -383,8 +407,30 @@
     function refreshAll() {
       renderModelButtons();
       renderHeaderStatus();
+      renderRagBadge();
       refreshAnalyzeButton();
       renderCurrentView();
+    }
+
+    // Nhãn chế độ của trợ lý: RAG + LLM / chỉ truy xuất / đang nạp / tri thức viết sẵn
+    function renderRagBadge() {
+      const b = $('ragModeBadge');
+      const r = state.rag;
+      let text = 'Tri thức viết sẵn', cls = 'bg-amber-50 text-amber-700', title = 'Chưa kết nối được kho tài liệu RAG';
+      if (r && r.status === 'ready') {
+        if (r.llm_status === 'ready') { text = `RAG + ${r.llm_model}`; cls = 'bg-teal-50 text-teal-700'; }
+        else if (r.llm_status === 'loading' || r.llm_status === 'idle') { text = `RAG · đang nạp ${r.llm_model || 'LLM'}…`; cls = 'bg-slate-100 text-slate-500'; }
+        else if (r.llm_status === 'error') { text = 'RAG · LLM chưa sẵn sàng'; cls = 'bg-amber-50 text-amber-700'; }
+        else { text = 'RAG · chưa bật LLM'; cls = 'bg-sky-50 text-sky-700'; }
+        title = `Truy xuất: ${r.message}${r.llm_status === 'error' ? ` · LLM lỗi: ${r.llm_message}` : ''}`;
+      } else if (r && ['idle', 'loading'].includes(r.status)) {
+        text = 'RAG đang nạp…'; cls = 'bg-slate-100 text-slate-500'; title = 'Đang nạp mô hình embedding và kho tài liệu';
+      } else if (r && r.message) {
+        title = r.message;
+      }
+      b.textContent = text;
+      b.title = title;
+      b.className = `px-2 py-0.5 rounded-full text-[10px] font-medium shrink-0 truncate max-w-[60%] ${cls}`;
     }
 
     function renderHeaderStatus() {
@@ -398,7 +444,7 @@
       } else if (state.backendOnline) {
         if (info.status === 'ready') {
           color = 'bg-teal-500';
-          text = `${info.name} sẵn sàng${info.auc_macro ? ` · AUC ${info.auc_macro.toFixed(4)}` : ''}`;
+          text = `${info.name} sẵn sàng${info.auc_macro ? ` · ${aucText(info)}` : ''}`;
         } else if (info.status === 'loading') { color = 'bg-sky-500'; text = `Đang nạp ${info.name}…`; }
         else if (info.status === 'coming_soon') { color = 'bg-amber-500'; text = `${info.name}: sắp có`; }
         else { color = 'bg-rose-500'; text = `${info.name}: chưa sẵn sàng`; }
@@ -413,8 +459,9 @@
         const info = modelInfo(key);
         const active = key === state.selectedModel;
         btn.className = active
-          ? 'model-segment-btn py-1.5 px-2 rounded-lg bg-white text-[#0284C7] font-semibold text-xs shadow-sm transition-all inline-flex items-center justify-center gap-1 min-w-0'
-          : 'model-segment-btn py-1.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 font-medium text-xs transition-all inline-flex items-center justify-center gap-1 min-w-0';
+          ? 'model-segment-btn py-1.5 px-2 rounded-lg bg-white text-sky-700 font-semibold text-xs shadow-sm transition-all inline-flex items-center justify-center gap-1 min-w-0'
+          : 'model-segment-btn py-1.5 px-2 rounded-lg text-slate-500 hover:text-slate-900 font-medium text-xs transition-all inline-flex items-center justify-center gap-1 min-w-0';
+        btn.title = [info.name || MODEL_NAMES[key], aucText(info)].filter(Boolean).join(' · ');
         btn.setAttribute('role', 'radio');
         btn.setAttribute('aria-checked', active ? 'true' : 'false');
         btn.textContent = '';
@@ -436,9 +483,9 @@
       const label = $('analyzeBtnLabel');
       if (state.isAnalyzing) return;
       const info = modelInfo(state.selectedModel);
-      if (!state.hasImage) { btn.disabled = true; label.textContent = 'Phân tích X-quang'; return; }
+      if (!state.hasImage) { btn.disabled = true; label.textContent = 'Phân tích'; return; }
       switch (info.status) {
-        case 'ready': btn.disabled = false; label.textContent = currentResult() ? 'Phân tích lại' : 'Phân tích X-quang'; break;
+        case 'ready': btn.disabled = false; label.textContent = currentResult() ? 'Phân tích lại' : 'Phân tích'; break;
         case 'coming_soon': btn.disabled = true; label.textContent = 'Mô hình chưa sẵn sàng'; break;
         case 'loading': btn.disabled = true; label.textContent = 'Đang nạp mô hình…'; break;
         default: btn.disabled = false; label.textContent = 'Thử kết nối lại';
@@ -463,20 +510,20 @@
       renderOverlays();
       if (info.status === 'coming_soon') {
         renderUnavailable(info);
-        setRagEmpty(`Chưa có dự đoán từ ${info.name}`, `Mô hình ${info.name} chưa được tích hợp nên chưa thể đề xuất hướng điều trị. Hãy dùng EfficientNet.`);
+        setRagEmpty('Chưa có báo cáo', `${info.name} chưa sẵn sàng. Hãy chọn mô hình khác.`);
       } else if (state.hasImage && info.status !== 'ready') {
         renderUnavailable(info);
-        setRagEmpty('Chưa có phác đồ điều trị được truy xuất', 'Cần có kết quả dự đoán từ mô hình trước khi tổng hợp hướng xử trí.');
+        setRagEmpty('Chưa có báo cáo', 'Báo cáo sẽ hiện khi mô hình có kết quả.');
       } else {
         showOnly('empty');
-        setRagEmpty('Chưa có phác đồ điều trị được truy xuất', 'Sau khi phân tích ảnh X-quang bên cột trái, hệ thống sẽ tổng hợp nhận định, hướng xử trí và trích dẫn y khoa tại đây.');
+        setRagEmpty('Chưa có báo cáo', 'Báo cáo nhận định và đề xuất sẽ hiện sau khi phân tích ảnh.');
       }
     }
 
     function renderUnavailable(info) {
       showOnly('unavailable');
-      const effi = state.models.efficientnet;
-      const effiText = effi && effi.auc_macro ? ` (EfficientNet-B0 bước 8: MSA + AG-CNN, MIL lưới 4×4 + attention, AUC-ROC ${effi.auc_macro.toFixed(4)} trên tập test NIH)` : '';
+      const ready = readyModelNames();
+      const fallbackKey = MODEL_ORDER.find((k) => k !== state.selectedModel && modelInfo(k).status === 'ready');
       const files = $('unavailableFiles');
       const action = $('unavailableActionBtn');
       files.classList.add('hidden'); files.innerHTML = '';
@@ -485,10 +532,10 @@
       let title = ''; let text = '';
       if (info.status === 'coming_soon') {
         title = `Mô hình ${info.name} đang được phát triển`;
-        text = `Hiện hệ thống mới tích hợp EfficientNet${effiText}. Kết quả của ${info.name} sẽ được bổ sung khi mô hình huấn luyện xong.`;
-        if (state.selectedModel !== 'efficientnet') {
-          action.textContent = 'Chuyển sang EfficientNet';
-          action.onclick = () => selectModel('efficientnet');
+        text = `Kết quả của ${info.name} sẽ được bổ sung khi mô hình huấn luyện xong.${ready.length ? ` Mô hình đang sẵn sàng: ${ready.join(', ')}.` : ''}`;
+        if (fallbackKey) {
+          action.textContent = `Chuyển sang ${modelInfo(fallbackKey).name}`;
+          action.onclick = () => selectModel(fallbackKey);
           action.classList.remove('hidden');
         }
       } else if (info.status === 'offline' || info.status === 'unknown') {
@@ -499,13 +546,13 @@
         action.classList.remove('hidden');
       } else if (info.status === 'loading') {
         title = `Đang nạp mô hình ${info.name}`;
-        text = 'Lần khởi động đầu có thể mất khoảng 10–30 giây. Ảnh sẽ được phân tích khi mô hình sẵn sàng.';
+        text = `Lần khởi động đầu có thể mất khoảng 10–60 giây. Ảnh sẽ được phân tích khi mô hình sẵn sàng.${ready.length ? ` Đã sẵn sàng: ${ready.join(', ')}.` : ''}`;
       } else if (info.status === 'missing_weights') {
         title = `Chưa có file trọng số của ${info.name}`;
-        text = 'Tải output từ Kaggle và đặt vào backend/weights/efficientnet/ (xem README trong thư mục đó), rồi khởi động lại backend.';
+        text = 'Đặt file mô hình tải từ Kaggle vào thư mục gốc dự án hoặc backend/weights/<mô hình>/ (xem webapp/README.md), rồi khởi động lại backend.';
         (info.missing_files || []).forEach((f) => {
           const li = document.createElement('li');
-          li.textContent = '• ' + f.replace(/\\/g, '/').split('/weights/').pop();
+          li.textContent = '• ' + f.replace(/\\/g, '/').split('/webapp/').pop();
           files.appendChild(li);
         });
         files.classList.toggle('hidden', !(info.missing_files || []).length);
@@ -531,7 +578,7 @@
       if (state.hasImage && info.status === 'ready' && !currentResult()) {
         executeAnalysis(false);
       } else if (info.status === 'coming_soon') {
-        showToast(`${info.name} chưa sẵn sàng — hiện chỉ có EfficientNet`);
+        showToast(`${info.name} chưa sẵn sàng — hãy chọn mô hình khác`);
       }
     }
 
@@ -543,7 +590,7 @@
       $('analyzeBtnIcon').classList.toggle('hidden', on);
       $('analyzeBtnSpinner').classList.toggle('hidden', !on);
       $('inferenceScanOverlay').classList.toggle('hidden', !on);
-      if (on) { $('analyzeXrayBtn').disabled = true; $('analyzeBtnLabel').textContent = 'Đang phân tích...'; }
+      if (on) { $('analyzeXrayBtn').disabled = true; $('analyzeBtnLabel').textContent = 'Đang phân tích…'; }
       else refreshAnalyzeButton();
     }
 
@@ -577,11 +624,10 @@
         if (state.selectedModel === modelKey) renderCurrentView();
         if (announceInChat) {
           const summary = data.is_no_finding
-            ? 'No Finding (không bệnh nào vượt ngưỡng)'
-            : data.positives.map((p) => `${p.key} (${pct(p.prob)})`).join(', ');
+            ? 'không bệnh nào vượt ngưỡng'
+            : data.positives.map((p) => `${p.vi || LABEL_VI[p.key]} ${pct(p.prob)}`).join(', ');
           appendChatMessage('assistant',
-            `Đã phân tích xong ảnh “${state.imageName}” bằng mô hình ${data.model_name} (${data.timing_ms} ms). Kết quả chính: ${summary}. Bạn có thể xem hướng xử trí ở phần trên hoặc đặt câu hỏi bên dưới.`,
-            guidance ? guidance.sources : []);
+            `${data.model_name} đã phân tích “${state.imageName}”: ${summary}. Hãy hỏi tôi nếu cần giải thích thêm.`);
         }
       } catch (e) {
         state.backendOnline = false;
@@ -622,64 +668,112 @@
     // =========================================================================
     function renderPrediction(pred) {
       showOnly('result');
-      $('modelUsedTag').textContent = pred.model_name;
+      $('modelUsedTag').textContent = [pred.model_name, aucText(pred)].filter(Boolean).join(' · ');
+      $('modelUsedTag').title = pred.model_detail || '';
+      const note = (state.models[pred.model] || {}).threshold_note || pred.threshold_note;
+      $('thresholdNote').textContent = `Vạch trên thanh = ${note || 'ngưỡng dương tính của từng bệnh'}.`;
+
+      const positives = pred.labels.filter((l) => l.positive);
+      const negatives = pred.labels.filter((l) => !l.positive);
       const diag = $('primaryDiagnosisText');
-      const badge = $('primaryConfidenceBadge');
-      const top = pred.labels[0];
-      if (pred.is_no_finding) {
-        diag.textContent = 'No Finding — Không bệnh nào vượt ngưỡng';
-        diag.className = 'text-xs sm:text-[13px] font-bold text-teal-700 truncate';
-        badge.textContent = `Cao nhất: ${pct(top.prob)}`;
-        badge.className = 'px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80 text-[11px] font-semibold font-mono';
+      if (positives.length) {
+        diag.textContent = `${positives.length} dấu hiệu vượt ngưỡng`;
+        diag.className = 'mt-0.5 text-lg font-semibold tracking-tight text-slate-900';
       } else {
-        diag.textContent = pred.positives.map((p) => `${p.key} (${p.vi || LABEL_VI[p.key]})`).join(' • ');
-        diag.title = diag.textContent;
-        diag.className = 'text-xs sm:text-[13px] font-bold text-slate-900 truncate';
-        badge.textContent = pct(pred.positives[0].prob);
-        badge.className = 'px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0284C7] border border-sky-200/80 text-[11px] font-semibold font-mono';
+        diag.textContent = 'Không có dấu hiệu vượt ngưỡng';
+        diag.className = 'mt-0.5 text-lg font-semibold tracking-tight text-teal-700';
       }
 
-      const box = $('top5LabelsContainer');
-      box.innerHTML = '';
-      pred.labels.slice(0, 5).forEach((item) => {
-        const hasHeat = !!(pred.heatmaps && pred.heatmaps[item.key]);
-        const active = hasHeat && state.heatKey === item.key;
-        const p = item.prob * 100;
-        const thr = item.threshold * 100;
-        const strong = item.positive && item.prob >= Math.min(0.95, item.threshold * 1.6);
-        const barColor = item.positive ? (strong ? 'bg-amber-600' : 'bg-[#0284C7]') : 'bg-slate-400';
-        const textColor = item.positive ? (strong ? 'text-amber-700 font-bold' : 'text-[#0284C7] font-bold') : 'text-slate-600 font-semibold';
+      const scroll = $('findingsScroll');
+      const keepScroll = scroll.scrollTop;       // bấm một bệnh sẽ vẽ lại danh sách -> giữ nguyên vị trí cuộn
+      const pos = $('positiveList');
+      pos.innerHTML = '';
+      if (positives.length) positives.forEach((item) => pos.appendChild(findingRow(item, pred, true)));
+      else {
+        const top = pred.labels[0];
+        const box = document.createElement('div');
+        box.className = 'mx-2 px-3 py-2.5 rounded-xl bg-teal-50 text-teal-800 text-xs leading-relaxed';
+        box.textContent = `Cả 14 bệnh đều dưới ngưỡng. Cao nhất: ${top.vi || LABEL_VI[top.key]} ${pct(top.prob)}.`;
+        pos.appendChild(box);
+      }
 
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = `w-full text-left space-y-1 px-2 py-1 rounded-lg transition-colors ${active ? 'bg-rose-50 ring-1 ring-rose-200' : 'hover:bg-slate-50'} ${hasHeat ? '' : 'cursor-default'}`;
-        row.innerHTML = `
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <div class="truncate">
-              <span class="font-semibold text-slate-800"></span>
-              <span class="text-slate-400 text-[11px]"></span>
-              ${item.positive ? '<span class="ml-1 px-1.5 rounded bg-sky-50 text-[#0284C7] border border-sky-200/80 text-[9px] font-semibold align-middle">Dương tính</span>' : ''}
-            </div>
-            <span class="font-mono tabular-nums shrink-0 ${textColor}">${p.toFixed(1)}%</span>
-          </div>
-          <div class="relative w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-            <div class="absolute top-0 bottom-0 w-[1.5px] bg-slate-500 z-10" style="left:${thr}%" title="Ngưỡng ${thr.toFixed(1)}%"></div>
-            <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width:${Math.max(0.5, p)}%"></div>
-          </div>`;
-        const spans = row.querySelectorAll('.truncate > span');
-        spans[0].textContent = item.key;
-        spans[1].textContent = `(${item.vi || LABEL_VI[item.key]}) · ngưỡng ${thr.toFixed(1)}%`;
-        if (hasHeat) {
-          row.title = 'Xem heat map của bệnh này';
-          row.addEventListener('click', () => {
-            state.heatKey = state.heatKey === item.key ? null : item.key;
-            if (state.heatKey && !state.gradcamOn) setGradcam(true);
-            renderPrediction(pred);
-          });
-        }
-        box.appendChild(row);
-      });
+      // Nhóm "Dưới ngưỡng": thu gọn mặc định (mở sẵn khi không có bệnh nào vượt ngưỡng)
+      const open = state.showNegatives || !positives.length;
+      $('negToggle').classList.toggle('hidden', !negatives.length || !positives.length);
+      $('negToggleLabel').textContent = `Dưới ngưỡng · ${negatives.length} bệnh`;
+      $('negToggleIcon').style.transform = open ? 'rotate(180deg)' : '';
+      const neg = $('negativeList');
+      neg.classList.toggle('hidden', !open);
+      neg.innerHTML = '';
+      negatives.forEach((item) => neg.appendChild(findingRow(item, pred, false)));
+
+      scroll.scrollTop = keepScroll;
       renderOverlays();
+    }
+
+    // Một dòng bệnh. big = bệnh vượt ngưỡng (tên Việt to + tên Anh nhỏ + thanh rõ); còn lại: dòng gọn.
+    function findingRow(item, pred, big) {
+      const hasHeat = !!(pred.heatmaps && pred.heatmaps[item.key]);
+      const active = hasHeat && state.heatKey === item.key;
+      const p = item.prob * 100;
+      const thr = item.threshold * 100;
+      const vi = item.vi || LABEL_VI[item.key];
+      const heatIcon = hasHeat
+        ? `<svg class="inline-block w-3 h-3 mr-1 -mt-0.5 ${active ? 'text-rose-500' : 'text-slate-300'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /></svg>`
+        : '';
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.title = `${item.key} · ${p.toFixed(1)}% · ngưỡng ${thr.toFixed(1)}%${hasHeat ? ' · bấm để xem heat map' : ''}`;
+      const tick = `<div class="absolute -top-0.5 -bottom-0.5 w-0.5 rounded-full ${big ? 'bg-slate-500' : 'bg-slate-400'}" style="left:${thr}%"></div>`;
+      if (big) {
+        row.className = `w-full text-left px-3 py-2.5 rounded-xl transition-colors ${active ? 'bg-rose-50' : 'hover:bg-slate-50'} ${hasHeat ? '' : 'cursor-default'}`;
+        row.innerHTML = `
+          <div class="flex items-baseline justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[13px] font-semibold text-slate-900 truncate">${heatIcon}<span class="lbl-vi"></span></div>
+              <div class="lbl-en text-[11px] text-slate-400 truncate"></div>
+            </div>
+            <div class="text-base font-semibold tabular-nums text-rose-600 shrink-0">${p.toFixed(1)}%</div>
+          </div>
+          <div class="relative mt-2 h-1.5 rounded-full bg-slate-100">
+            <div class="h-full rounded-full bg-rose-500" style="width:${Math.max(1, p)}%"></div>${tick}
+          </div>`;
+      } else {
+        row.className = `w-full text-left px-3 py-1.5 rounded-lg transition-colors ${active ? 'bg-rose-50' : 'hover:bg-slate-50'} ${hasHeat ? '' : 'cursor-default'}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-[42%] shrink-0 text-xs text-slate-600 truncate">${heatIcon}<span class="lbl-vi"></span></div>
+            <div class="relative flex-1 h-1 rounded-full bg-slate-100">
+              <div class="h-full rounded-full bg-slate-300" style="width:${Math.max(1, p)}%"></div>${tick}
+            </div>
+            <div class="w-11 shrink-0 text-right text-xs tabular-nums text-slate-500">${p.toFixed(1)}%</div>
+          </div>`;
+      }
+      row.querySelector('.lbl-vi').textContent = vi;
+      const en = row.querySelector('.lbl-en');
+      if (en) en.textContent = item.key.replace('_', ' ');
+      if (hasHeat) {
+        row.addEventListener('click', () => {
+          state.heatKey = state.heatKey === item.key ? null : item.key;
+          if (state.heatKey && !state.gradcamOn) setGradcam(true);
+          renderPrediction(pred);
+        });
+      }
+      return row;
+    }
+
+    // Tab cột trợ lý
+    function setTab(tab) {
+      state.tab = tab;
+      $('paneReport').classList.toggle('hidden', tab !== 'report');
+      $('paneChat').classList.toggle('hidden', tab !== 'chat');
+      $('tabReport').setAttribute('aria-selected', tab === 'report' ? 'true' : 'false');
+      $('tabChat').setAttribute('aria-selected', tab === 'chat' ? 'true' : 'false');
+      if (tab === 'chat') {
+        $('chatDot').classList.add('hidden');
+        const box = $('chatMessagesBox');
+        box.scrollTop = box.scrollHeight;
+      }
     }
 
     function renderGuidance(g, modelName) {
@@ -697,6 +791,7 @@
         li.lastElementChild.textContent = t;
         ul.appendChild(li);
       });
+      $('ragActionsBlock').classList.toggle('hidden', !(g.actions || []).length);
       const chips = $('ragSourceChips');
       chips.innerHTML = '';
       (g.sources || []).forEach((s) => chips.appendChild(sourceChip(s.key, false)));
@@ -764,15 +859,18 @@
           ctx.drawImage(im, 0, 0, heatCanvas.width, heatCanvas.height);
           heatCanvas.classList.remove('opacity-0'); heatCanvas.classList.add('opacity-100');
         });
-        chip.textContent = `Heat map: ${state.heatKey} (${LABEL_VI[state.heatKey] || ''})`;
+        chip.textContent = `Heat map · ${LABEL_VI[state.heatKey] || state.heatKey}`;
         chip.classList.remove('hidden');
       }
 
+      // Chỉ EfficientNet (AG-CNN) trả về vùng cắt; DenseNet121 / MBRANet chỉ có heat map Grad-CAM
+      const hasCrops = !!(pred && pred.crops && pred.crops.length);
+      $('toggleCropsBtn').classList.toggle('hidden', !hasCrops);
       const cropsCanvas = $('cropsCanvas');
       const cctx = sizeCanvasToImage(cropsCanvas);
       if (!cctx) return;
       cctx.clearRect(0, 0, cropsCanvas.width, cropsCanvas.height);
-      if (!pred || !state.cropsOn || !pred.crops) return;
+      if (!hasCrops || !state.cropsOn) return;
       const W = cropsCanvas.width, H = cropsCanvas.height;
       const colors = ['#38BDF8', '#FBBF24', '#A3E635'];
       cctx.font = '600 11px "Be Vietnam Pro", sans-serif';
@@ -787,13 +885,15 @@
           cctx.setLineDash(i === 0 ? [] : [5, 3]);
           cctx.strokeRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5);
         }
-        const ly = y + (nth - 1) * 18;
         const label = c.attention != null ? `${i + 1}. ${c.disease} · ${Math.round(c.attention * 100)}%` : `${i + 1}. ${c.disease}`;
         const tw = cctx.measureText(label).width + 8;
+        // giữ nhãn nằm trọn trong ảnh (vùng ở mép phải / dưới không làm nhãn bị cắt)
+        const lx = Math.max(0, Math.min(x + 2, W - tw - 2));
+        const ly = Math.max(0, Math.min(y + (nth - 1) * 18, H - 20));
         cctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
-        cctx.fillRect(x + 2, ly + 2, tw, 16);
+        cctx.fillRect(lx, ly + 2, tw, 16);
         cctx.fillStyle = colors[i % colors.length];
-        cctx.fillText(label, x + 6, ly + 14);
+        cctx.fillText(label, lx + 4, ly + 14);
       });
     }
 
@@ -826,26 +926,26 @@
       prompts.forEach((text) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-[#0284C7] border border-slate-200/80 text-[11px] font-medium transition-colors';
+        btn.className = 'shrink-0 px-3 py-1 rounded-full bg-white hover:bg-sky-50 text-slate-600 hover:text-sky-700 border border-slate-200 hover:border-sky-200 text-[11px] font-medium transition-colors';
         btn.textContent = text;
         btn.addEventListener('click', () => handleChatSubmit(text));
         box.appendChild(btn);
       });
     }
 
-    function appendChatMessage(role, text, sources = []) {
+    function appendChatMessage(role, text, sources = [], silent = false) {
       const box = $('chatMessagesBox');
       const wrap = document.createElement('div');
       if (role === 'user') {
         wrap.className = 'flex justify-end';
         const b = document.createElement('div');
-        b.className = 'max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-[#0284C7] text-white text-xs leading-relaxed';
+        b.className = 'max-w-[85%] px-3.5 py-2 rounded-2xl rounded-br-md bg-sky-600 text-white text-[13px] leading-relaxed';
         b.textContent = text;
         wrap.appendChild(b);
       } else {
         wrap.className = 'flex justify-start';
         const b = document.createElement('div');
-        b.className = 'max-w-[92%] p-3 rounded-2xl rounded-bl-sm bg-slate-50 border border-[#E2E8F0] text-xs text-slate-700 leading-relaxed';
+        b.className = 'max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100/80 text-[13px] text-slate-700 leading-relaxed';
         const t = document.createElement('div');
         t.className = 'whitespace-pre-line';
         t.textContent = text;
@@ -853,7 +953,7 @@
         if (sources && sources.length) {
           sources.forEach((s) => { state.sources[s.key] = s; });
           const cites = document.createElement('div');
-          cites.className = 'mt-2 pt-1.5 border-t border-slate-200/70 flex flex-wrap items-center gap-1';
+          cites.className = 'mt-2 flex flex-wrap items-center gap-1';
           cites.innerHTML = '<span class="text-[10px] font-semibold text-slate-400 mr-0.5">Nguồn:</span>';
           sources.forEach((s) => cites.appendChild(sourceChip(s.key, true)));
           b.appendChild(cites);
@@ -862,6 +962,8 @@
       }
       box.appendChild(wrap);
       box.scrollTop = box.scrollHeight;
+      if (role !== 'user' && !silent && state.tab !== 'chat') $('chatDot').classList.remove('hidden');
+      return wrap;
     }
 
     async function handleChatSubmit(rawText) {
@@ -878,7 +980,7 @@
       const typing = document.createElement('div');
       typing.className = 'flex justify-start';
       typing.innerHTML = `
-        <div class="px-3 py-2 rounded-2xl rounded-bl-sm bg-slate-50 border border-[#E2E8F0] text-xs text-slate-500 flex items-center gap-1.5">
+        <div class="px-3.5 py-2 rounded-2xl rounded-bl-md bg-slate-100/80 text-xs text-slate-500 flex items-center gap-1.5">
           <span>Đang truy xuất tri thức</span>
           <span class="inline-flex gap-1">
             <span class="typing-dot w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>
@@ -889,19 +991,59 @@
       box.appendChild(typing);
       box.scrollTop = box.scrollHeight;
 
+      // POST /api/chat/stream trả NDJSON: sources -> delta (từng đoạn chữ LLM viết) -> done (câu đã làm sạch + nguồn)
+      let live = null, liveText = '', finished = false;
+      const finish = (text, sources) => {
+        if (finished) return;
+        finished = true;
+        typing.remove();
+        if (live) live.remove();
+        appendChatMessage('assistant', text, sources || []);
+      };
       try {
         const r = currentResult();
-        const res = await fetch(`${API}/api/chat`, {
+        const res = await fetch(`${API}/api/chat/stream`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ question, prediction: r ? predictionContext(r.pred) : null })
         });
-        const data = await res.json().catch(() => ({}));
-        typing.remove();
-        if (!res.ok) appendChatMessage('assistant', data.message || `Lỗi ${res.status}`);
-        else appendChatMessage('assistant', data.text, data.sources || []);
+        if (!res.ok || !res.body) {
+          const data = await res.json().catch(() => ({}));
+          finish(data.message || `Lỗi ${res.status}`);
+        } else {
+          const reader = res.body.getReader();
+          const dec = new TextDecoder();
+          let buf = '';
+          const handle = (ev) => {
+            if (ev.type === 'sources') {
+              typing.querySelector('span').textContent = `${ev.llm} đang viết câu trả lời`;
+            } else if (ev.type === 'delta') {
+              if (!live) {
+                typing.remove();
+                live = appendChatMessage('assistant', '', [], true);
+              }
+              liveText += ev.text;
+              live.querySelector('.whitespace-pre-line').textContent = liveText;
+              box.scrollTop = box.scrollHeight;
+            } else if (ev.type === 'done') {
+              finish(ev.text, ev.sources);
+            }
+          };
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let i;
+            while ((i = buf.indexOf('\n')) >= 0) {
+              const line = buf.slice(0, i).trim();
+              buf = buf.slice(i + 1);
+              if (line) handle(JSON.parse(line));
+            }
+          }
+          if (buf.trim()) handle(JSON.parse(buf));
+          if (!finished) finish(liveText || 'Không nhận được câu trả lời.');
+        }
       } catch (e) {
-        typing.remove();
-        appendChatMessage('assistant', 'Không kết nối được backend để trả lời. Hãy kiểm tra server đang chạy.');
+        finish(liveText ? `${liveText}\n\n(Mất kết nối giữa chừng.)` : 'Không kết nối được backend để trả lời. Hãy kiểm tra server đang chạy.');
       } finally {
         state.isReplying = false;
         send.disabled = false;
@@ -912,7 +1054,7 @@
     function initWelcomeChat() {
       $('chatMessagesBox').innerHTML = '';
       appendChatMessage('assistant',
-        'Xin chào. Hãy tải ảnh X-quang ngực lên ở cột bên trái và nhấn “Phân tích X-quang”. Hiện hệ thống dùng mô hình EfficientNet-B0 (bước 8: MSA + AG-CNN, MIL lưới 4×4 + attention); ResNet và DenseNet sẽ được bổ sung sau. Phần tư vấn bên dưới đang là bản minh hoạ, sẽ thay bằng RAG + LLM thật.');
+        'Xin chào! Tôi có thể giải thích kết quả, gợi ý xét nghiệm cần làm hoặc diễn giải dễ hiểu cho bệnh nhân.', [], true);
       renderQuickPromptChips([
         'Bộ dữ liệu NIH ChestX-ray14 gồm những bệnh nào?',
         'Ngưỡng dương tính của từng bệnh có ý nghĩa gì?',
@@ -956,7 +1098,7 @@
           $('uploadedFileMetaBadge').textContent = `${file.name} (${img.naturalWidth}×${img.naturalHeight})`;
           refreshAll();
           if (modelInfo(state.selectedModel).status === 'ready') executeAnalysis(true);
-          else if (modelInfo(state.selectedModel).status === 'coming_soon') showToast(`${MODEL_NAMES[state.selectedModel]} chưa sẵn sàng — chọn EfficientNet để phân tích`);
+          else if (modelInfo(state.selectedModel).status === 'coming_soon') showToast(`${MODEL_NAMES[state.selectedModel]} chưa sẵn sàng — hãy chọn mô hình khác`);
         };
         img.src = event.target.result;
       };
@@ -1016,6 +1158,16 @@
       $('brightnessSlider').addEventListener('input', (e) => { state.brightness = Number(e.target.value); applyImageFilters(); });
 
       $('chatSubmitForm').addEventListener('submit', (e) => { e.preventDefault(); handleChatSubmit($('chatQuestionInput').value); });
+
+      $('tabReport').addEventListener('click', () => setTab('report'));
+      $('tabChat').addEventListener('click', () => setTab('chat'));
+      $('askAboutResultBtn').addEventListener('click', () => { setTab('chat'); $('chatQuestionInput').focus(); });
+      $('negToggle').addEventListener('click', () => {
+        state.showNegatives = !state.showNegatives;
+        const r = currentResult();
+        if (r) renderPrediction(r.pred);
+      });
+      setTab('report');
 
       $('closeModalTopBtn').addEventListener('click', closeRagModal);
       $('closeModalBottomBtn').addEventListener('click', closeRagModal);

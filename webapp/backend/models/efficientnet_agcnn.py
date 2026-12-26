@@ -6,6 +6,11 @@ Tái tạo đúng pipeline của 3 notebook bước 8 (`8-efficientnetb0-aug-es-
                               a_jc = softmax_j( wa_c . tanh(V l_j + bV) )
   phần 3 (cell 23, 27, 45)  : nhánh gộp z_c = W_F,g[:, c] . g + sum_j a_jc (W_F,l[:, c] . l_j) + b_c -> sigmoid; heat map
 Kết quả trên tập test NIH (chia theo bệnh nhân): AUC-ROC macro 0.8310 (val 0.8570).
+
+Trọng số: ưu tiên MỘT file `b7_agcnn_full.h5` (cell 43 phần 3: FUSION.save_weights của mô hình Keras đầy đủ
+[ảnh toàn phổi, 16 vùng cắt] -> 14 xác suất; gồm 3 nhóm 'global_feat', 'local_feat', 'fusion'),
+đặt ở <thư mục dự án>/best_model_efficientnet/ cùng `efficientnet_b8_config.json` (ngưỡng, trọng số heat map, md5).
+Nếu không có, dùng bộ 3 file cũ (focal_msa/, b7_local_grid16_attn/, b7_agcnn_grid16_attn/ weights_val_auc.h5).
 """
 from __future__ import annotations
 
@@ -15,10 +20,12 @@ import json
 import os
 import time
 
+import re
+
 import cv2
 import numpy as np
 
-from ..config import LABELS, LABELS_VI, TOP_K_HEATMAPS, WEIGHTS_DIR
+from ..config import LABELS, LABELS_VI, PROJECT_DIR, TOP_K_HEATMAPS, WEIGHTS_DIR
 from .base import BaseChestModel, InvalidImage, log
 
 S = 224                      # kích thước ảnh vào của cả hai nhánh
@@ -53,6 +60,34 @@ FALLBACK_AUC_MACRO = 0.8310
 
 def _sigmoid(z):
     return 1.0 / (1.0 + np.exp(-z))
+
+
+def _h5_names(group):
+    return [n.decode() if isinstance(n, bytes) else str(n) for n in group.attrs["weight_names"]]
+
+
+def _norm_weight_name(name: str) -> str:
+    """'normalization_2/mean:0' -> 'normalization/mean' (chỉ tên lớp Normalization tự sinh là khác nhau giữa các lần dựng)."""
+    return re.sub(r"^normalization(_\d+)?/", "normalization/", name.split(":")[0])
+
+
+def assign_from_h5_group(model, group, label: str) -> None:
+    """Gán trọng số của mô hình con đã lưu (một nhóm trong file save_weights) cho `model`, khớp theo TÊN biến."""
+    names = _h5_names(group)
+    saved = {_norm_weight_name(n): n for n in names}
+    weights = model.weights
+    if len(weights) != len(names) or len(saved) != len(names):
+        raise RuntimeError(f"Nhóm '{label}' có {len(names)} biến, mô hình dựng lại có {len(weights)} biến")
+    values = []
+    for w in weights:
+        key = _norm_weight_name(w.name)
+        if key not in saved:
+            raise RuntimeError(f"Nhóm '{label}' thiếu biến {key}")
+        arr = np.asarray(group[saved[key]])
+        if tuple(arr.shape) != tuple(w.shape):
+            raise RuntimeError(f"Sai kích thước {key}: file {arr.shape}, mô hình {tuple(w.shape)}")
+        values.append(arr)
+    model.set_weights(values)
 
 
 # =====================================================================================================
@@ -144,15 +179,20 @@ def _heat_png_data_url(heat: np.ndarray) -> str:
 # =====================================================================================================
 class EfficientNetAGCNN(BaseChestModel):
     key = "efficientnet"
-    display_name = "EfficientNet"
+    display_name = "EfficientNet-B0"
     description = ("EfficientNet-B0 bước 8 (B7-G16-ATTN): Aug + ES + Focal + lớp dense MSA + AG-CNN hai nhánh; "
                    "nhánh cục bộ MIL trên lưới 4x4 (16 vùng) gộp bằng attention riêng từng bệnh, "
                    "ngưỡng F1 từng bệnh chọn trên validation.")
     auc_macro = FALLBACK_AUC_MACRO
+    threshold_note = "ngưỡng tối ưu F1 riêng từng bệnh (chọn trên validation)"
 
-    def __init__(self, weights_dir=None):
+    def __init__(self, weights_dir=None, project_dir=None):
         super().__init__()
         self.dir = (weights_dir or WEIGHTS_DIR / "efficientnet")
+        pd = project_dir or PROJECT_DIR
+        self.full_candidates = [self.dir / "b7_agcnn_full.h5", self.dir / "b7_agcnn_grid16_attn" / "b7_agcnn_full.h5",
+                                pd / "best_model_efficientnet" / "b7_agcnn_full.h5",      # thư mục tải từ Kaggle Model
+                                pd / "b7_agcnn_full.h5"]
         self.f_global = self.dir / "focal_msa" / "weights_val_auc.h5"
         self.f_local = self.dir / "b7_local_grid16_attn" / "weights_val_auc.h5"
         self.f_fusion = self.dir / "b7_agcnn_grid16_attn" / "weights_val_auc.h5"
@@ -161,9 +201,20 @@ class EfficientNetAGCNN(BaseChestModel):
         self.thresholds = np.array([FALLBACK_THRESHOLDS[l] for l in LABELS], "float32")
         self.hw_l = np.array([FALLBACK_HEAT_WEIGHT_LOCAL[l] for l in LABELS], "float32")
         self.boxes = grid_boxes(S, S)
+        self.out_g, self.out_l = list(OUTLIER_CELLS_GLOBAL), list(OUTLIER_CELLS_LOCAL)
+        self.config_file = None
+
+    def full_weights_file(self):
+        return next((p for p in self.full_candidates if p.is_file()), None)
 
     def required_files(self):
-        return [self.f_global, self.f_local, self.f_fusion]
+        full = self.full_weights_file()
+        if full is not None:
+            return [full]
+        legacy = [self.f_global, self.f_local, self.f_fusion]
+        if all(p.is_file() for p in legacy):
+            return legacy
+        return [self.full_candidates[0]]      # báo thiếu file đầy đủ (cách cài khuyến nghị)
 
     # ------------------------------------------------------------------
     def _load_metadata(self):
@@ -196,20 +247,61 @@ class EfficientNetAGCNN(BaseChestModel):
         else:
             log(f"[{self.key}] Không thấy {self.f_result} -> dùng trọng số heat map dự phòng")
 
-    def _load_fusion(self):
+    def _load_config(self, h5_path) -> bool:
+        """efficientnet_b8_config.json cùng thư mục với b7_agcnn_full.h5 (notebook tao-file-cau-hinh-web):
+        ngưỡng, trọng số heat map, ô ngoại lai, lưới; kiểm tra md5 để chắc file .h5 đúng là của lần chạy đó.
+        Trả về False nếu không có file cấu hình (khi đó mới dùng thresholds.csv / result.json / giá trị dự phòng)."""
+        import hashlib
+
+        cfg_path = h5_path.parent / "efficientnet_b8_config.json"
+        if not cfg_path.is_file():
+            log(f"[{self.key}] Không thấy {cfg_path}")
+            return False
+        with open(cfg_path, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+        if list(cfg.get("labels", LABELS)) != LABELS:
+            raise RuntimeError(f"Thứ tự nhãn trong {cfg_path.name} khác LABELS: {cfg['labels']}")
+        grid = cfg.get("grid", {})
+        if int(grid.get("n", GRID_N)) != GRID_N or abs(float(grid.get("side_frac", GRID_FRAC)) - GRID_FRAC) > 1e-6:
+            raise RuntimeError(f"{cfg_path.name} ghi lưới {grid.get('n')}x{grid.get('n')}, backend dựng cho {GRID_N}x{GRID_N}")
+        md5 = cfg.get("model", {}).get("md5")
+        if md5:
+            h = hashlib.md5()
+            with open(h5_path, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+            if h.hexdigest() != md5:
+                raise RuntimeError(f"md5 của {h5_path.name} ({h.hexdigest()}) khác {cfg_path.name} ({md5}): "
+                                   "file .h5 không phải của lần chạy ghi trong file cấu hình")
+        thr = cfg.get("thresholds", {})
+        if all(l in thr for l in LABELS):
+            self.thresholds = np.array([thr[l] for l in LABELS], "float32")
+        hm = cfg.get("heatmap", {})
+        if len(hm.get("heat_weight_local", [])) == len(LABELS):
+            self.hw_l = np.array(hm["heat_weight_local"], "float32")
+        if "outlier_cells_global" in hm:
+            self.out_g = [tuple(c) for c in hm["outlier_cells_global"]]
+        if "outlier_cells_local" in hm:
+            self.out_l = [tuple(c) for c in hm["outlier_cells_local"]]
+        if cfg.get("model", {}).get("test_auc_macro") is not None:
+            self.auc_macro = round(float(cfg["model"]["test_auc_macro"]), 4)
+        self.config_file = cfg_path
+        log(f"[{self.key}] cấu hình từ {cfg_path} (lần chạy {cfg.get('model', {}).get('run_created')}, md5 khớp)")
+        return True
+
+    def _load_fusion(self, path):
         """Đầu gộp (phần 3): kernel 2816x14, bias 14 và attention CỐ ĐỊNH của phần 2 (attn_V, attn_bV, attn_wa),
-        đọc thẳng theo tên từ file .h5 (HEAD.save_weights, lớp 'fusion')."""
+        đọc thẳng theo tên từ nhóm 'fusion' của file .h5 (HEAD.save_weights hoặc FUSION.save_weights)."""
         import h5py
 
-        with h5py.File(self.f_fusion, "r") as f:
+        with h5py.File(path, "r") as f:
             if "fusion" not in f:
-                raise RuntimeError(f"{self.f_fusion} không có lớp 'fusion' (không phải đầu gộp của phần 3)")
+                raise RuntimeError(f"{path} không có lớp 'fusion' (không phải đầu gộp của phần 3)")
             g = f["fusion"]
-            names = [n.decode() if isinstance(n, bytes) else str(n) for n in g.attrs["weight_names"]]
-            w = {n.split("/")[-1].split(":")[0]: np.asarray(g[n], "float32") for n in names}
+            w = {n.split("/")[-1].split(":")[0]: np.asarray(g[n], "float32") for n in _h5_names(g)}
         missing = [n for n in ("kernel", "bias", "attn_V", "attn_bV", "attn_wa") if n not in w]
         if missing:
-            raise RuntimeError(f"{self.f_fusion} thiếu {missing}. File này là đầu gộp bước 7 (max qua 3 vùng)? "
+            raise RuntimeError(f"{path} thiếu {missing}. File này là đầu gộp bước 7 (max qua 3 vùng)? "
                                "Bước 8 cần đầu gộp có attention (output b7_agcnn_grid16_attn).")
         W_F, B_F = w["kernel"], w["bias"]
         assert W_F.shape == (2 * D_FEAT, len(LABELS)), W_F.shape
@@ -224,21 +316,37 @@ class EfficientNetAGCNN(BaseChestModel):
         from .layers import build_b0_msa
 
         tf.keras.mixed_precision.set_global_policy("float32")
-        self._load_metadata()
-        self._load_fusion()
+        full = self.full_weights_file()
+        # Cấu hình (ngưỡng, heat map, ...) lấy từ efficientnet_b8_config.json đặt cạnh file .h5 (vd. best_model_efficientnet/),
+        # giống DenseNet / MBRANet lấy từ thư mục ngoài; chỉ khi không có file đó mới tìm thresholds.csv / result.json
+        # trong backend/weights/ rồi tới giá trị dự phòng của notebook.
+        if full is None or not self._load_config(full):
+            self._load_metadata()
         n = len(LABELS)
-
-        # Nhánh toàn cục = mô hình bước 6b
-        gm = build_b0_msa(n, "global_b0_msa")
-        gm.load_weights(str(self.f_global))
+        gm = build_b0_msa(n, "global_b0_msa")      # nhánh toàn cục = mô hình bước 6b
+        lm = build_b0_msa(n, "local_b0_msa")       # nhánh cục bộ MIL (phần 2): cùng kiến trúc, chạy trên từng vùng lưới
         self.feat_global = tf.keras.Model(gm.input, gm.get_layer("msa_concat").output)
-        self.W_CLS, self.B_CLS = [w.astype("float32") for w in gm.get_layer("predictions").get_weights()]
-
-        # Nhánh cục bộ MIL (phần 2): cùng kiến trúc, chạy trên từng vùng lưới
-        lm = build_b0_msa(n, "local_b0_msa")
-        lm.load_weights(str(self.f_local))
         self.feat_local = tf.keras.Model(lm.input, lm.get_layer("msa_concat").output)
-        self.W_LOC, self.B_LOC = [w.astype("float32") for w in lm.get_layer("predictions").get_weights()]
+
+        if full is not None:
+            import h5py
+
+            log(f"[{self.key}] nạp mô hình đầy đủ {full}")
+            self._load_fusion(full)
+            with h5py.File(full, "r") as f:
+                for m, group in ((gm, "global_feat"), (lm, "local_feat")):
+                    if group not in f:
+                        raise RuntimeError(f"{full} thiếu nhóm '{group}' (không phải b7_agcnn_full.h5 của bước 8?)")
+                    assign_from_h5_group(tf.keras.Model(m.input, m.get_layer("avg_pool").output), f[group], group)
+            # file đầy đủ không chứa đầu phân loại riêng của từng nhánh (chỉ dùng để gỡ lỗi)
+            self.W_CLS = self.B_CLS = self.W_LOC = self.B_LOC = None
+        else:
+            log(f"[{self.key}] nạp bộ 3 file trọng số trong {self.dir}")
+            self._load_fusion(self.f_fusion)
+            gm.load_weights(str(self.f_global))
+            lm.load_weights(str(self.f_local))
+            self.W_CLS, self.B_CLS = [w.astype("float32") for w in gm.get_layer("predictions").get_weights()]
+            self.W_LOC, self.B_LOC = [w.astype("float32") for w in lm.get_layer("predictions").get_weights()]
 
         self.hw_g = 1.0 - self.hw_l
         self._tf = tf
@@ -258,7 +366,7 @@ class EfficientNetAGCNN(BaseChestModel):
         # 1) nhánh toàn cục (6b): feature map 7x7x1408, đặc trưng GAP g
         F = self._run(self.feat_global, _to_rgb_batch([gray]))               # 1 x 7 x 7 x 1408
         G = F.mean(axis=(1, 2))[0]                                             # 1408
-        Fc = clean_cells(F, OUTLIER_CELLS_GLOBAL)[0]                           # chỉ dùng cho heat map
+        Fc = clean_cells(F, self.out_g)[0]                           # chỉ dùng cho heat map
 
         # 2) 16 vùng lưới cố định 4x4, phóng lên 224
         crops = [cut_and_resize(gray, x0, y0, side) for (x0, y0, side) in self.boxes]
@@ -272,12 +380,10 @@ class EfficientNetAGCNN(BaseChestModel):
         pg = G @ self.WF_G                                                     # 14
         pl = L @ self.WF_L                                                     # 16 x 14
         prob = _sigmoid(pg + (A * pl).sum(axis=0) + self.B_F)
-        self.last_debug = {                                                    # cho scripts/verify_efficientnet.py
-            "p_global_6b": _sigmoid(G @ self.W_CLS + self.B_CLS),
-            "p_local": _sigmoid((A * (L @ self.W_LOC + self.B_LOC)).sum(axis=0)),
-            "p_fused": prob,
-            "attention": A,
-        }
+        self.last_debug = {"p_fused": prob, "attention": A}                   # cho scripts/verify_efficientnet.py
+        if self.W_CLS is not None:
+            self.last_debug["p_global_6b"] = _sigmoid(G @ self.W_CLS + self.B_CLS)
+            self.last_debug["p_local"] = _sigmoid((A * (L @ self.W_LOC + self.B_LOC)).sum(axis=0))
 
         # 5) heat map bước 8 cho các bệnh có xác suất cao nhất; vùng quyết định = argmax_j a_jk * logit vùng j
         contrib = A * pl                                                       # 16 x 14
@@ -306,6 +412,8 @@ class EfficientNetAGCNN(BaseChestModel):
             "model_name": self.display_name,
             "model_detail": f"EfficientNet-B0 + MSA + AG-CNN, MIL lưới {GRID_N}x{GRID_N} + attention (bước 8)",
             "auc_macro": self.auc_macro,
+            "auc_split": self.auc_split,
+            "threshold_note": self.threshold_note,
             "labels": labels,
             "positives": [l for l in labels if l["positive"]],
             "is_no_finding": not any(l["positive"] for l in labels),
@@ -324,7 +432,7 @@ class EfficientNetAGCNN(BaseChestModel):
         n01 = lambda h: np.maximum(h, 0) / (np.maximum(h, 0).max() + 1e-12)
         x0, y0, side = self.boxes[j]
         w, h = min(side, S - x0), min(side, S - y0)
-        fl = clean_cells(FL[j:j + 1], OUTLIER_CELLS_LOCAL)[0]
+        fl = clean_cells(FL[j:j + 1], self.out_l)[0]
         local = np.zeros((S, S), "float32")
         local[y0:y0 + h, x0:x0 + w] = up(fl @ self.WF_L[:, k], h, w)
         glob = up(Fc @ self.WF_G[:, k], S, S)

@@ -5,6 +5,7 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parent
 WEBAPP_DIR = BACKEND_DIR.parent
 FRONTEND_DIR = WEBAPP_DIR / "frontend"
+PROJECT_DIR = WEBAPP_DIR.parent          # thư mục dự án (nơi có các notebook và file mô hình tải từ Kaggle)
 WEIGHTS_DIR = Path(os.environ.get("PNEUMOAI_WEIGHTS_DIR", BACKEND_DIR / "weights"))
 
 # 14 nhãn NIH ChestX-ray14 theo ĐÚNG thứ tự đầu ra của mô hình

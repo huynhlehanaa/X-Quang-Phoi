@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1140" viewBox="0 0 1600 1140" role="img">
+  <title>MBRANet BiFPN + Contrast-Gated CA</title>
+  <desc>Luồng phân loại đa nhãn cùng sơ đồ khối chú ý và hợp nhất đa tỉ lệ.</desc>
+  <defs>
+    <marker id="arrow006E72" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 3.5 L 0 7 Z" fill="#006E72" />
+    </marker>
+    <marker id="arrow235D95" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 3.5 L 0 7 Z" fill="#235D95" />
+    </marker>
+    <marker id="arrow52677A" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 3.5 L 0 7 Z" fill="#52677A" />
+    </marker>
+    <marker id="arrow6943A2" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 3.5 L 0 7 Z" fill="#6943A2" />
+    </marker>
+    <marker id="arrow718396" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 3.5 L 0 7 Z" fill="#718396" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="1140" fill="#FFFFFF" />
+  <g id="title">
+    <text x="39" y="57.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="40" fill="#182A3D" font-weight="700">MBRANet BiFPN + Contrast-Gated CA</text>
+  </g>
+  <g id="subtitle">
+    <text x="40" y="101.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#4A6074" font-weight="400">Contrast-Gated CA trong ResNet-50  ·  BiFPN top-down và bottom-up  ·  Phân loại đa nhãn NIH ChestX-ray14</text>
+  </g>
+  <polyline points="42,127 1558,127" fill="none" stroke="#CAD7E2" stroke-width="1.7" stroke-linejoin="round" />
+  <g id="input">
+    <rect x="42" y="163" width="149" height="147" rx="9" fill="#F7FAFC" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="116.5" y="216.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#182A3D" font-weight="700">Ảnh X-quang</text>
+    <text x="116.5" y="238.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">3 × 224 × 224</text>
+    <text x="116.5" y="258.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">Đầu vào mô hình</text>
+  </g>
+  <g id="backbone">
+    <rect x="223" y="163" width="241" height="147" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="343.5" y="195.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#182A3D" font-weight="700">ResNet-50 [2]</text>
+    <text x="343.5" y="219.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">Stem + 4 stage (3, 4, 6, 3)</text>
+    <text x="343.5" y="240.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#6943A2" font-weight="700">Contrast-Gated CA</text>
+    <text x="343.5" y="261.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">Trong 16 bottleneck</text>
+    <text x="343.5" y="281.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">Đầu ra C2–C5</text>
+  </g>
+  <g id="pyramid">
+    <rect x="496" y="163" width="213" height="147" rx="9" fill="#EAF3FC" stroke="#235D95" stroke-width="1.3" />
+    <text x="602.5" y="206.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="23" fill="#235D95" font-weight="700">BiFPN [5]</text>
+    <text x="602.5" y="230.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">Hợp nhất đa tỉ lệ</text>
+    <text x="602.5" y="250.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">C2–C5 → P2–P5</text>
+    <text x="602.5" y="270.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">256 kênh mỗi mức</text>
+  </g>
+  <g id="mfc_group">
+    <rect x="741" y="139" width="371" height="196" rx="9" fill="#F7FAFC" stroke="#CAD7E2" stroke-width="1.3" />
+  </g>
+  <g id="mfc_heading">
+    <text x="926.0" y="157.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#182A3D" font-weight="700">MFC · Bốn nhánh song song [1, 6]</text>
+  </g>
+  <g id="fusion">
+    <rect x="1144" y="163" width="191" height="147" rx="9" fill="#EAF3FC" stroke="#235D95" stroke-width="1.3" />
+    <text x="1239.5" y="206.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#182A3D" font-weight="700">Hợp nhất [1]</text>
+    <text x="1239.5" y="228.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Weighted Decision Fusion</text>
+    <text x="1239.5" y="249.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#182A3D" font-weight="700">z = Σᵢ wᵢ zᵢ</text>
+    <text x="1239.5" y="270.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">4 trọng số học được</text>
+  </g>
+  <g id="output">
+    <rect x="1367" y="163" width="191" height="147" rx="9" fill="#182E46" stroke="#182E46" stroke-width="1.3" />
+    <text x="1462.5" y="215.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#FFFFFF" font-weight="700">Sigmoid</text>
+    <text x="1462.5" y="239.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#FFFFFF" font-weight="700">p = σ(z)</text>
+    <text x="1462.5" y="261.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#E2ECF7" font-weight="400">14 xác suất đa nhãn</text>
+  </g>
+  <g id="csra_2">
+    <rect x="785" y="178" width="290" height="28" rx="6" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="930.0" y="192.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#182A3D" font-weight="700">P2 → CSRA  ·  λ = 0.5  →  z2 (14)</text>
+  </g>
+  <g id="csra_3">
+    <rect x="785" y="214" width="290" height="28" rx="6" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="930.0" y="228.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#182A3D" font-weight="700">P3 → CSRA  ·  λ = 0.4  →  z3 (14)</text>
+  </g>
+  <g id="csra_4">
+    <rect x="785" y="250" width="290" height="28" rx="6" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="930.0" y="264.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#182A3D" font-weight="700">P4 → CSRA  ·  λ = 0.3  →  z4 (14)</text>
+  </g>
+  <g id="csra_5">
+    <rect x="785" y="286" width="290" height="28" rx="6" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="930.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#182A3D" font-weight="700">P5 → CSRA  ·  λ = 0.1  →  z5 (14)</text>
+  </g>
+  <polyline points="191,236.5 223,236.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="464,236.5 496,236.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="709,236.5 768,236.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="768,192 768,300" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="768,192 785,192.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1075,192.0 1097,192" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="768,228 785,228.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1075,228.0 1097,228" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="768,264 785,264.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1075,264.0 1097,264" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="768,300 785,300.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1075,300.0 1097,300" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="1097,192 1097,300" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="1097,236.5 1144,236.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1335,236.5 1367,236.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <g id="csra_note">
+    <text x="41" y="354.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">CSRA tạo logits theo từng lớp bằng chú ý không gian và nhánh trung bình toàn cục. WDF cộng có trọng số các logits trước sigmoid.</text>
+  </g>
+  <g id="attention_panel">
+    <rect x="42" y="381" width="728" height="572" rx="9" fill="#F7FAFC" stroke="#CAD7E2" stroke-width="1.3" />
+  </g>
+  <g id="attention_title">
+    <text x="60" y="411.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#182A3D" font-weight="700">Bottleneck ResNet-50 và khối chú ý</text>
+  </g>
+  <g id="attention_subtitle">
+    <text x="60" y="444.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">Khối chú ý nằm sau BN của Conv 1×1 cuối và trước phép cộng residual.</text>
+  </g>
+  <g id="res_input">
+    <rect x="61" y="467" width="46" height="43" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="84.0" y="488.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#182A3D" font-weight="700">X</text>
+  </g>
+  <g id="res_main">
+    <rect x="124" y="467" width="247" height="43" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="247.5" y="480.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#182A3D" font-weight="700">Conv 1×1 → 3×3 → 1×1</text>
+    <text x="247.5" y="498.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#4A6074" font-weight="400">BN mỗi Conv · ReLU sau hai Conv đầu</text>
+  </g>
+  <g id="res_attention">
+    <rect x="391" y="467" width="133" height="43" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="457.5" y="488.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#6943A2" font-weight="700">Contrast-Gated CA</text>
+  </g>
+  <g id="res_add">
+    <circle cx="565.5" cy="488.5" r="20.5" fill="#FFFFFF" stroke="#52677A" stroke-width="1.3" />
+    <text x="565.5" y="488.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="26" fill="#182A3D" font-weight="700">+</text>
+  </g>
+  <g id="res_output">
+    <rect x="609" y="467" width="138" height="43" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="678.0" y="488.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#182A3D" font-weight="700">ReLU → Y</text>
+  </g>
+  <polyline points="107,488.5 124,488.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="371,488.5 391,488.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="524,488.5 545,488.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="586,488.5 609,488.5" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="84.0,510 84,534 565.5,534 565.5,509" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <g id="res_skip">
+    <text x="324.5" y="547.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Nhánh tắt · Identity hoặc phép chiếu khi cần</text>
+  </g>
+  <g id="ca_title">
+    <text x="61" y="576.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#6943A2" font-weight="700">Contrast-Gated CA [3] · Thiết kế của đề tài</text>
+  </g>
+  <g id="ca_input">
+    <rect x="267" y="596" width="280" height="32" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="407.0" y="612.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#182A3D" font-weight="700">Đặc trưng U · C × H × W</text>
+  </g>
+  <g id="pool_h">
+    <rect x="66" y="650" width="321" height="68" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="226.5" y="664.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#6943A2" font-weight="700">Gom theo W · giữ H</text>
+    <text x="226.5" y="685.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">u = Mean theo W, v = Max theo W</text>
+    <text x="226.5" y="705.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">z_h = u + g(v − u)</text>
+  </g>
+  <g id="pool_w">
+    <rect x="425" y="650" width="321" height="68" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="585.5" y="664.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#6943A2" font-weight="700">Gom theo H · giữ W</text>
+    <text x="585.5" y="685.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">u = Mean theo H, v = Max theo H</text>
+    <text x="585.5" y="705.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">z_w = u + g(v − u)</text>
+  </g>
+  <g id="ca_shared">
+    <rect x="174" y="742" width="465" height="51" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="406.5" y="757.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">Ghép z_h, z_w → Conv 1×1 → BN → Hardswish</text>
+    <text x="406.5" y="778.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">M = max(8, floor(C/32)) kênh · tách lại theo H và W</text>
+  </g>
+  <g id="map_h">
+    <rect x="66" y="816" width="321" height="55" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="226.5" y="833.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#6943A2" font-weight="700">Nhánh H · D_h + DWConv1D₃(D_h)</text>
+    <text x="226.5" y="854.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">Conv 1×1 → sigmoid → a_h</text>
+  </g>
+  <polyline points="407.0,628 407,638 226.5,638 226.5,650" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <polyline points="226.5,718 226.5,731 406.5,731" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="406.5,793 406.5,805 226.5,805 226.5,816" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <g id="map_w">
+    <rect x="425" y="816" width="321" height="55" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="585.5" y="833.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#6943A2" font-weight="700">Nhánh W · D_w + DWConv1D₃(D_w)</text>
+    <text x="585.5" y="854.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">Conv 1×1 → sigmoid → a_w</text>
+  </g>
+  <polyline points="407.0,628 407,638 585.5,638 585.5,650" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <polyline points="585.5,718 585.5,731 406.5,731" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="406.5,793 406.5,805 585.5,805 585.5,816" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <polyline points="406.5,731 406.5,742" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <g id="ca_out">
+    <rect x="210" y="895" width="393" height="34" rx="9" fill="#F0EAFB" stroke="#6943A2" stroke-width="1.3" />
+    <text x="406.5" y="912.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#6943A2" font-weight="700">Đầu ra chú ý  U × a_h × a_w</text>
+  </g>
+  <polyline points="226.5,871 226.5,883 406.5,883" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="585.5,871 585.5,883 406.5,883" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" />
+  <polyline points="406.5,883 406.5,895" fill="none" stroke="#6943A2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow6943A2)" />
+  <g id="gate_equation">
+    <text x="405.5" y="940.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">g = σ(b + s·tanh(v − u))   ·   b, s học riêng theo kênh và trục</text>
+  </g>
+  <g id="fusion_panel">
+    <rect x="790" y="381" width="768" height="572" rx="9" fill="#F7FAFC" stroke="#CAD7E2" stroke-width="1.3" />
+  </g>
+  <g id="fusion_title">
+    <text x="808" y="411.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#235D95" font-weight="700">BiFPN bốn mức [5]</text>
+  </g>
+  <g id="fusion_subtitle">
+    <text x="808" y="445.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4A6074" font-weight="400">Một lớp hợp nhất hai chiều · P2–P5 cùng 256 kênh</text>
+  </g>
+  <g id="column_0">
+    <text x="889.0" y="486.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="700">Backbone</text>
+  </g>
+  <g id="column_1">
+    <text x="1063.0" y="486.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="700">Chiếu 1×1</text>
+  </g>
+  <g id="column_2">
+    <text x="1239.0" y="486.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="700">Top-down</text>
+  </g>
+  <g id="column_3">
+    <text x="1452.5" y="486.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="700">Đầu ra / bottom-up</text>
+  </g>
+  <g id="C5">
+    <rect x="813" y="523" width="152" height="58" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="889.0" y="542.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">C5</text>
+    <text x="889.0" y="563.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">2048 × 7 × 7</text>
+  </g>
+  <g id="L5">
+    <rect x="1006" y="523" width="114" height="58" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="1063.0" y="542.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">L5</text>
+    <text x="1063.0" y="563.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Conv + BN</text>
+  </g>
+  <g id="T5">
+    <rect x="1175" y="523" width="128" height="58" rx="9" fill="#EAF3FC" stroke="#235D95" stroke-width="1.3" />
+    <text x="1239.0" y="542.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#235D95" font-weight="700">L5</text>
+    <text x="1239.0" y="563.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Truyền qua</text>
+  </g>
+  <g id="P5">
+    <rect x="1375" y="523" width="154" height="58" rx="9" fill="#E2F5F3" stroke="#006E72" stroke-width="1.3" />
+    <text x="1452.0" y="542.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#006E72" font-weight="700">P5 · 256 × 7 × 7</text>
+    <text x="1452.0" y="562.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Fuse 2 + DSConv</text>
+  </g>
+  <polyline points="965,552.0 1006,552.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1120,552.0 1175,552.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1063.0,523 1063,510 1413.5,510 1413.5,523" fill="none" stroke="#718396" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#arrow718396)" />
+  <g id="C4">
+    <rect x="813" y="613" width="152" height="58" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="889.0" y="632.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">C4</text>
+    <text x="889.0" y="653.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">1024 × 14 × 14</text>
+  </g>
+  <g id="L4">
+    <rect x="1006" y="613" width="114" height="58" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="1063.0" y="632.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">L4</text>
+    <text x="1063.0" y="653.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Conv + BN</text>
+  </g>
+  <g id="T4">
+    <rect x="1175" y="613" width="128" height="58" rx="9" fill="#EAF3FC" stroke="#235D95" stroke-width="1.3" />
+    <text x="1239.0" y="632.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#235D95" font-weight="700">T4</text>
+    <text x="1239.0" y="653.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Fuse 2 + DSConv</text>
+  </g>
+  <g id="P4">
+    <rect x="1375" y="613" width="154" height="58" rx="9" fill="#E2F5F3" stroke="#006E72" stroke-width="1.3" />
+    <text x="1452.0" y="632.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#006E72" font-weight="700">P4 · 256 × 14 × 14</text>
+    <text x="1452.0" y="652.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Fuse 3 + DSConv</text>
+  </g>
+  <polyline points="965,642.0 1006,642.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1120,642.0 1175,642.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1303,642.0 1375,642.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1063.0,613 1063,600 1413.5,600 1413.5,613" fill="none" stroke="#718396" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#arrow718396)" />
+  <g id="C3">
+    <rect x="813" y="703" width="152" height="58" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="889.0" y="722.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">C3</text>
+    <text x="889.0" y="743.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">512 × 28 × 28</text>
+  </g>
+  <g id="L3">
+    <rect x="1006" y="703" width="114" height="58" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="1063.0" y="722.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">L3</text>
+    <text x="1063.0" y="743.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Conv + BN</text>
+  </g>
+  <g id="T3">
+    <rect x="1175" y="703" width="128" height="58" rx="9" fill="#EAF3FC" stroke="#235D95" stroke-width="1.3" />
+    <text x="1239.0" y="722.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#235D95" font-weight="700">T3</text>
+    <text x="1239.0" y="743.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Fuse 2 + DSConv</text>
+  </g>
+  <g id="P3">
+    <rect x="1375" y="703" width="154" height="58" rx="9" fill="#E2F5F3" stroke="#006E72" stroke-width="1.3" />
+    <text x="1452.0" y="722.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#006E72" font-weight="700">P3 · 256 × 28 × 28</text>
+    <text x="1452.0" y="742.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Fuse 3 + DSConv</text>
+  </g>
+  <polyline points="965,732.0 1006,732.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1120,732.0 1175,732.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1303,732.0 1375,732.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1063.0,703 1063,690 1413.5,690 1413.5,703" fill="none" stroke="#718396" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#arrow718396)" />
+  <g id="C2">
+    <rect x="813" y="793" width="152" height="58" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="889.0" y="812.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">C2</text>
+    <text x="889.0" y="833.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">256 × 56 × 56</text>
+  </g>
+  <g id="L2">
+    <rect x="1006" y="793" width="114" height="58" rx="9" fill="#FFFFFF" stroke="#CAD7E2" stroke-width="1.3" />
+    <text x="1063.0" y="812.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#182A3D" font-weight="700">L2</text>
+    <text x="1063.0" y="833.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Conv + BN</text>
+  </g>
+  <g id="T2">
+    <rect x="1175" y="793" width="128" height="58" rx="9" fill="#EAF3FC" stroke="#235D95" stroke-width="1.3" />
+    <text x="1239.0" y="812.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#235D95" font-weight="700">T2</text>
+    <text x="1239.0" y="833.0" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Fuse 2 + DSConv</text>
+  </g>
+  <g id="P2">
+    <rect x="1375" y="793" width="154" height="58" rx="9" fill="#E2F5F3" stroke="#006E72" stroke-width="1.3" />
+    <text x="1452.0" y="812.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#006E72" font-weight="700">P2 · 256 × 56 × 56</text>
+    <text x="1452.0" y="832.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">P2 = T2</text>
+  </g>
+  <polyline points="965,822.0 1006,822.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1120,822.0 1175,822.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1303,822.0 1375,822.0" fill="none" stroke="#52677A" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow52677A)" />
+  <polyline points="1239.0,581 1239.0,613" fill="none" stroke="#235D95" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow235D95)" />
+  <polyline points="1452.0,613 1452.0,581" fill="none" stroke="#006E72" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow006E72)" />
+  <g id="up_5">
+    <text x="1246" y="592.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#235D95" font-weight="400">Up</text>
+  </g>
+  <g id="down_5">
+    <text x="1458" y="592.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#006E72" font-weight="400">Down</text>
+  </g>
+  <polyline points="1239.0,671 1239.0,703" fill="none" stroke="#235D95" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow235D95)" />
+  <polyline points="1452.0,703 1452.0,671" fill="none" stroke="#006E72" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow006E72)" />
+  <g id="up_4">
+    <text x="1246" y="682.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#235D95" font-weight="400">Up</text>
+  </g>
+  <g id="down_4">
+    <text x="1458" y="682.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#006E72" font-weight="400">Down</text>
+  </g>
+  <polyline points="1239.0,761 1239.0,793" fill="none" stroke="#235D95" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow235D95)" />
+  <polyline points="1452.0,793 1452.0,761" fill="none" stroke="#006E72" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow006E72)" />
+  <g id="up_3">
+    <text x="1246" y="772.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#235D95" font-weight="400">Up</text>
+  </g>
+  <g id="down_3">
+    <text x="1458" y="772.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#006E72" font-weight="400">Down</text>
+  </g>
+  <g id="fusion_notes">
+    <text x="808" y="871.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#235D95" font-weight="700">Fuse k = Σᵢ ReLU(αᵢ)·Xᵢ / (Σᵢ ReLU(αᵢ) + ε)    ε = 10⁻⁴</text>
+    <text x="808" y="892.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">Up: nội suy bilinear   ·   Down: max pooling 3×3, stride 2</text>
+    <text x="808" y="912.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#4A6074" font-weight="400">DSConv: depthwise 3×3 → pointwise 1×1 → BN → SiLU</text>
+    <text x="808" y="932.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Nét đứt: nối đặc trưng chiếu Lᵢ trực tiếp đến Pᵢ cùng mức.</text>
+  </g>
+  <g id="implementation">
+    <text x="40" y="968.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#4A6074" font-weight="400">Đối chiếu triển khai trong bifpn_contrast_gated_ca_from_fpn.ipynb.  Phối hợp mean/max và ngữ cảnh dọc trục tham khảo [7].</text>
+  </g>
+  <polyline points="42,985 1558,985" fill="none" stroke="#CAD7E2" stroke-width="1.7" stroke-linejoin="round" />
+  <g id="references_heading">
+    <text x="40" y="1001.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#182A3D" font-weight="700">Tài liệu tham khảo</text>
+  </g>
+  <g id="ref_1">
+    <a href="https://doi.org/10.1038/s41598-024-62813-6" target="_blank" xlink:href="https://doi.org/10.1038/s41598-024-62813-6">
+      <text x="40" y="1024.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#235D95" font-weight="700">[1] Li et al. · Scientific Reports 2024</text>
+      <text x="40" y="1043.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">Automated thorax disease diagnosis using</text>
+      <text x="40" y="1061.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">multi-branch residual attention network</text>
+    </a>
+  </g>
+  <g id="ref_2">
+    <a href="https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html" target="_blank" xlink:href="https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html">
+      <text x="550" y="1024.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#235D95" font-weight="700">[2] He et al. · CVPR 2016</text>
+      <text x="550" y="1043.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">Deep Residual Learning for Image Recognition</text>
+      <text x="550" y="1061.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400" />
+    </a>
+  </g>
+  <g id="ref_3">
+    <a href="https://openaccess.thecvf.com/content/CVPR2021/html/Hou_Coordinate_Attention_for_Efficient_Mobile_Network_Design_CVPR_2021_paper.html" target="_blank" xlink:href="https://openaccess.thecvf.com/content/CVPR2021/html/Hou_Coordinate_Attention_for_Efficient_Mobile_Network_Design_CVPR_2021_paper.html">
+      <text x="1058" y="1024.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#235D95" font-weight="700">[3] Hou et al. · CVPR 2021</text>
+      <text x="1058" y="1043.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">Coordinate Attention for Efficient Mobile Network Design</text>
+      <text x="1058" y="1061.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400" />
+    </a>
+  </g>
+  <g id="ref_5">
+    <a href="https://openaccess.thecvf.com/content_CVPR_2020/html/Tan_EfficientDet_Scalable_and_Efficient_Object_Detection_CVPR_2020_paper.html" target="_blank" xlink:href="https://openaccess.thecvf.com/content_CVPR_2020/html/Tan_EfficientDet_Scalable_and_Efficient_Object_Detection_CVPR_2020_paper.html">
+      <text x="40" y="1079.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#235D95" font-weight="700">[5] Tan, Pang và Le · CVPR 2020</text>
+      <text x="40" y="1098.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">EfficientDet: Scalable and Efficient Object Detection</text>
+      <text x="40" y="1116.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400" />
+    </a>
+  </g>
+  <g id="ref_6">
+    <a href="https://openaccess.thecvf.com/content/ICCV2021/papers/Zhu_Residual_Attention_A_Simple_but_Effective_Method_for_Multi-Label_Recognition_ICCV_2021_paper.pdf" target="_blank" xlink:href="https://openaccess.thecvf.com/content/ICCV2021/papers/Zhu_Residual_Attention_A_Simple_but_Effective_Method_for_Multi-Label_Recognition_ICCV_2021_paper.pdf">
+      <text x="550" y="1079.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#235D95" font-weight="700">[6] Zhu và Wu · ICCV 2021</text>
+      <text x="550" y="1098.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">Residual Attention: A Simple but Effective Method</text>
+      <text x="550" y="1116.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">for Multi-Label Recognition</text>
+    </a>
+  </g>
+  <g id="ref_7">
+    <a href="https://doi.org/10.3390/app13137921" target="_blank" xlink:href="https://doi.org/10.3390/app13137921">
+      <text x="1058" y="1079.5" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#235D95" font-weight="700">[7] Jiang et al. · Applied Sciences 2023</text>
+      <text x="1058" y="1098.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">Hippocampus Segmentation Method Applying Coordinate</text>
+      <text x="1058" y="1116.0" text-anchor="start" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4A6074" font-weight="400">Attention Mechanism and Dynamic Convolution Network</text>
+    </a>
+  </g>
+</svg>

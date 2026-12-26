@@ -4,17 +4,24 @@ Chạy (trong thư mục webapp/):  uvicorn backend.app:app --port 8000
 """
 from __future__ import annotations
 
+import json
+import logging
 import os
 
 os.environ.setdefault("TF_USE_LEGACY_KERAS", "1")      # phải đặt trước khi bất kỳ module nào import tensorflow
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")    # tránh lỗi "OpenBLAS memory allocation" khi máy ít bộ nhớ ảo
 
+try:                                                  # PyTorch phải nạp TRƯỚC TensorFlow: nạp TF trước rồi mới dùng torch
+    import torch  # noqa: E402,F401                   # có thể làm hỏng tiến trình ("LLVM ERROR: ... registered more than once")
+except ImportError:
+    pass
+
 from contextlib import asynccontextmanager  # noqa: E402
 
 from fastapi import FastAPI, File, Form, UploadFile  # noqa: E402
 from fastapi.concurrency import run_in_threadpool  # noqa: E402
-from fastapi.responses import JSONResponse  # noqa: E402
+from fastapi.responses import JSONResponse, StreamingResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
@@ -22,11 +29,18 @@ from .config import FRONTEND_DIR, MAX_UPLOAD_BYTES  # noqa: E402
 from .models.base import InvalidImage, ModelNotAvailable, ModelStatus  # noqa: E402
 from .models.registry import MODELS, load_all_in_background  # noqa: E402
 from .rag.llm import get_llm  # noqa: E402
+from .rag.retrieval import SERVICE as RAG_SERVICE  # noqa: E402
+
+log = logging.getLogger("pneumoai")
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     load_all_in_background()
+    try:
+        get_llm()                     # LLM_PROVIDER=rag (mặc định) -> bắt đầu nạp kho tài liệu RAG trong luồng nền
+    except RuntimeError as exc:
+        print(f"[rag] {exc}", flush=True)
     yield
 
 
@@ -42,11 +56,13 @@ def _error(status_code: int, code: str, message: str, **extra):
 # ----------------------------------------------------------------------------------------------
 @app.get("/api/models")
 def list_models():
-    return {"models": [m.info() for m in MODELS.values()]}
+    provider = os.environ.get("LLM_PROVIDER", "rag").lower()
+    rag = RAG_SERVICE.info() if provider == "rag" else {"status": "off", "message": f"LLM_PROVIDER={provider}"}
+    return {"models": [m.info() for m in MODELS.values()], "rag": rag}
 
 
 @app.post("/api/predict")
-async def predict(file: UploadFile = File(...), model: str = Form("efficientnet")):
+async def predict(file: UploadFile = File(...), model: str = Form("densenet")):
     m = MODELS.get(model)
     if m is None:
         return _error(404, "UNKNOWN_MODEL", f"Không có mô hình '{model}'. Các mô hình: {', '.join(MODELS)}")
@@ -68,7 +84,7 @@ async def predict(file: UploadFile = File(...), model: str = Form("efficientnet"
 
 
 # ----------------------------------------------------------------------------------------------
-# RAG + LLM (hiện là giả lập — xem backend/rag/llm.py)
+# RAG + LLM (truy xuất thật từ RAG+LLM/; LLM bật bằng RAG_LLM_BACKEND — xem backend/rag/retrieval.py)
 # ----------------------------------------------------------------------------------------------
 class Positive(BaseModel):
     key: str
@@ -115,6 +131,32 @@ def chat(req: ChatRequest):
     except RuntimeError as exc:
         return _error(503, "LLM_CONFIG_ERROR", str(exc))
     return _llm_call(llm.chat, question[:2000], req.prediction.model_dump() if req.prediction else None)
+
+
+@app.post("/api/chat/stream")
+def chat_stream(req: ChatRequest):
+    """Như /api/chat nhưng trả NDJSON từng dòng: {"type":"sources"} -> {"type":"delta","text":...}* -> {"type":"done"}."""
+    question = req.question.strip()
+    if not question:
+        return _error(400, "EMPTY_QUESTION", "Câu hỏi trống.")
+    try:
+        llm = get_llm()
+    except RuntimeError as exc:
+        return _error(503, "LLM_CONFIG_ERROR", str(exc))
+    ctx = req.prediction.model_dump() if req.prediction else None
+
+    def events():
+        try:
+            for ev in llm.chat_stream(question[:2000], ctx):
+                yield json.dumps(ev, ensure_ascii=False) + "\n"
+        except NotImplementedError as exc:
+            yield json.dumps({"type": "done", "text": str(exc), "sources": []}, ensure_ascii=False) + "\n"
+        except Exception as exc:  # noqa: BLE001
+            log.exception("chat_stream")
+            yield json.dumps({"type": "done", "text": f"Lỗi khi trả lời: {type(exc).__name__}", "sources": []},
+                             ensure_ascii=False) + "\n"
+
+    return StreamingResponse(events(), media_type="application/x-ndjson", headers={"Cache-Control": "no-cache"})
 
 
 # ----------------------------------------------------------------------------------------------

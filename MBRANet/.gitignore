@@ -1,0 +1,34 @@
+# Jupyter và Python
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+
+# Cấu hình cục bộ
+.vscode/
+.env
+.env.local
+kaggle.json
+
+# Dữ liệu, trọng số và kết quả sinh khi chạy
+/NIH_ChestXray14/
+/MBRANet_*/
+/artifacts/
+/comparison_results/
+/comparison_saved_outputs/
+/posit_cifar10/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.npz
+
+# Thư viện tham chiếu và bản build C++
+/posit-neuralnet-reference/
+/posit-universal-reference/
+/build/
+*.exe
+*.o
+*.obj
+
+# Gói dùng để chuyển dự án
+/MBRANet-GitHub.zip

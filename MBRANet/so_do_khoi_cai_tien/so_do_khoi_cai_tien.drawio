@@ -1,0 +1,653 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="01_fpn" name="FPN · Feature Pyramid Network">
+    <mxGraphModel grid="0" guides="1" arrows="1" page="1" pageWidth="1040" pageHeight="805" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="&lt;div style=&quot;font-size:34px;line-height:39px;color:#235D95;font-weight:700;&quot;&gt;FPN · Feature Pyramid Network&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="39" y="24" width="963" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="&lt;div style=&quot;font-size:18px;line-height:23px;color:#4A6074;font-weight:400;&quot;&gt;Hợp nhất từ mức thô đến mức mịn · P2–P5 có 256 kênh mỗi mức&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="78" width="958" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#CAD7E2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="119" as="sourcePoint" />
+            <mxPoint x="1000" y="119" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="backbone" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:700;&quot;&gt;Từ backbone&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="142" width="174" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="projection" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:700;&quot;&gt;Chiếu theo kênh&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="142" width="155" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="top_down" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:700;&quot;&gt;Top-down&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="142" width="175" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="output" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:700;&quot;&gt;Đầu ra&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="142" width="220" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="C5" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;C5&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;2048 × 7 × 7&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="190" width="174" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;L5&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="190" width="155" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="T5" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#235D95;font-weight:700;&quot;&gt;M5&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;M5 = L5&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#EAF3FC;strokeColor=#235D95;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="190" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;P5 · 256 × 7 × 7&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 3×3&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="190" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="C5" target="L5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="L5" target="T5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="T5" target="P5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C4" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;C4&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;1024 × 14 × 14&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="286" width="174" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;L4&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="286" width="155" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="T4" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#235D95;font-weight:700;&quot;&gt;M4&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Cộng phần tử&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#EAF3FC;strokeColor=#235D95;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="286" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;P4 · 256 × 14 × 14&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 3×3&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="286" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_18" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="C4" target="L4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_19" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="L4" target="T4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_20" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="T4" target="P4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C3" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;C3&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;512 × 28 × 28&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="382" width="174" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;L3&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="382" width="155" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="T3" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#235D95;font-weight:700;&quot;&gt;M3&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Cộng phần tử&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#EAF3FC;strokeColor=#235D95;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="382" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;P3 · 256 × 28 × 28&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 3×3&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="382" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_25" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="C3" target="L3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_26" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="L3" target="T3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_27" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="T3" target="P3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;C2&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;256 × 56 × 56&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="478" width="174" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;L2&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="478" width="155" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="T2" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#235D95;font-weight:700;&quot;&gt;M2&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Cộng phần tử&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#EAF3FC;strokeColor=#235D95;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="478" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;P2 · 256 × 56 × 56&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 3×3&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="478" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_32" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="C2" target="L2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_33" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="L2" target="T2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_34" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="T2" target="P2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_35" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#235D95;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="T5" target="T4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up_5" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#235D95;font-weight:400;&quot;&gt;Up&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="583" y="254" width="66" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e_37" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#235D95;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="T4" target="T3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up_4" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#235D95;font-weight:400;&quot;&gt;Up&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="583" y="350" width="66" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e_39" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#235D95;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="T3" target="T2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up_3" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#235D95;font-weight:400;&quot;&gt;Up&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="583" y="446" width="66" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="notes_fill" value="" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="555" width="960" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="&lt;div style=&quot;font-size:18px;line-height:23px;color:#235D95;font-weight:700;&quot;&gt;Mᵢ = Lᵢ + Up(Mᵢ₊₁)  với i = 2, 3, 4&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:20px;color:#4A6074;font-weight:400;&quot;&gt;Up nội suy bilinear về kích thước của Lᵢ. Điểm bắt đầu là M5 = L5.&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:20px;color:#4A6074;font-weight:400;&quot;&gt;Mỗi Mᵢ qua Conv 3×3 để tạo Pᵢ.&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="56" y="563" width="926" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="implementation" value="&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;FPN tham chiếu Lin et al. [1]. Phép nội suy và kích thước theo OriginalFPN trong fpn.ipynb.&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="678" width="958" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="e_44" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#CAD7E2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="705" as="sourcePoint" />
+            <mxPoint x="1000" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="references" value="&lt;div style=&quot;font-size:15px;line-height:20px;color:#182A3D;font-weight:700;&quot;&gt;Tài liệu tham khảo&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="708" width="950" height="22" as="geometry" />
+        </mxCell>
+        <object id="ref_1" label="&lt;div style=&quot;font-size:15px;line-height:20px;color:#235D95;font-weight:700;&quot;&gt;[1] Lin et al. · CVPR 2017&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;Feature Pyramid Networks for Object Detection&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;&lt;/div&gt;" link="https://openaccess.thecvf.com/content_cvpr_2017/html/Lin_Feature_Pyramid_Networks_CVPR_2017_paper.html">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+            <mxGeometry x="40" y="735" width="472" height="60" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="02_bifpn" name="BiFPN · Bi-directional Feature Pyramid Network">
+    <mxGraphModel grid="0" guides="1" arrows="1" page="1" pageWidth="1040" pageHeight="805" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="&lt;div style=&quot;font-size:34px;line-height:39px;color:#235D95;font-weight:700;&quot;&gt;BiFPN · Bi-directional Feature Pyramid Network&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="39" y="24" width="963" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="&lt;div style=&quot;font-size:18px;line-height:23px;color:#4A6074;font-weight:400;&quot;&gt;Hợp nhất có trọng số theo hai chiều · Một lớp BiFPN · P2–P5 có 256 kênh mỗi mức&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="78" width="958" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#CAD7E2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="119" as="sourcePoint" />
+            <mxPoint x="1000" y="119" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="backbone" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:700;&quot;&gt;Từ backbone&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="142" width="174" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="projection" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:700;&quot;&gt;Chiếu theo kênh&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="142" width="155" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="top_down" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:700;&quot;&gt;Top-down&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="142" width="175" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="output" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:700;&quot;&gt;Đầu ra / bottom-up&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="142" width="220" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="C5" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;C5&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;2048 × 7 × 7&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="190" width="174" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;L5&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1 + BN&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="190" width="155" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="T5" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#235D95;font-weight:700;&quot;&gt;L5&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Truyền qua&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#EAF3FC;strokeColor=#235D95;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="190" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;P5 · 256 × 7 × 7&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Fuse 2 + DSConv&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="190" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="C5" target="L5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="L5" target="T5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#718396;strokeWidth=1.7;endSize=6;dashed=1;dashPattern=4 4;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.25;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="L5" target="P5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="352.5" y="178" />
+              <mxPoint x="835" y="178" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C4" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;C4&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;1024 × 14 × 14&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="286" width="174" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;L4&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1 + BN&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="286" width="155" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="T4" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#235D95;font-weight:700;&quot;&gt;T4&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Fuse 2 + DSConv&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#EAF3FC;strokeColor=#235D95;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="286" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;P4 · 256 × 14 × 14&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Fuse 3 + DSConv&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="286" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_18" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="C4" target="L4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_19" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="L4" target="T4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_20" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="T4" target="P4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_21" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#718396;strokeWidth=1.7;endSize=6;dashed=1;dashPattern=4 4;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.25;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="L4" target="P4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="352.5" y="274" />
+              <mxPoint x="835" y="274" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C3" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;C3&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;512 × 28 × 28&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="382" width="174" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;L3&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1 + BN&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="382" width="155" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="T3" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#235D95;font-weight:700;&quot;&gt;T3&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Fuse 2 + DSConv&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#EAF3FC;strokeColor=#235D95;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="382" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;P3 · 256 × 28 × 28&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Fuse 3 + DSConv&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="382" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_26" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="C3" target="L3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_27" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="L3" target="T3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_28" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="T3" target="P3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_29" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#718396;strokeWidth=1.7;endSize=6;dashed=1;dashPattern=4 4;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.25;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="L3" target="P3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="352.5" y="370" />
+              <mxPoint x="835" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C2" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;C2&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;256 × 56 × 56&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="42" y="478" width="174" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#182A3D;font-weight:700;&quot;&gt;L2&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1 + BN&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="275" y="478" width="155" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="T2" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#235D95;font-weight:700;&quot;&gt;T2&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Fuse 2 + DSConv&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#EAF3FC;strokeColor=#235D95;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="488" y="478" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;P2 · 256 × 56 × 56&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;P2 = T2&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="780" y="478" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_34" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="C2" target="L2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_35" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="L2" target="T2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_36" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="T2" target="P2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_37" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#235D95;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="T5" target="T4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up_5" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#235D95;font-weight:400;&quot;&gt;Up&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="583" y="254" width="66" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e_39" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="P4" target="P5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="down_5" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#006E72;font-weight:400;&quot;&gt;Down&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="898" y="254" width="80" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e_41" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#235D95;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="T4" target="T3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up_4" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#235D95;font-weight:400;&quot;&gt;Up&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="583" y="350" width="66" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e_43" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="P3" target="P4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="down_4" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#006E72;font-weight:400;&quot;&gt;Down&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="898" y="350" width="80" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e_45" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#235D95;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="T3" target="T2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up_3" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#235D95;font-weight:400;&quot;&gt;Up&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="583" y="446" width="66" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e_47" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="P2" target="P3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="down_3" value="&lt;div style=&quot;font-size:12px;line-height:17px;color:#006E72;font-weight:400;&quot;&gt;Down&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="898" y="446" width="80" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="notes_fill" value="" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="555" width="960" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="&lt;div style=&quot;font-size:18px;line-height:23px;color:#235D95;font-weight:700;&quot;&gt;Fuse k = Σᵢ ReLU(αᵢ)·Xᵢ / (Σᵢ ReLU(αᵢ) + ε)    ε = 10⁻⁴&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:20px;color:#4A6074;font-weight:400;&quot;&gt;Up là nội suy bilinear. Down là max pooling 3×3, stride 2.&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:20px;color:#4A6074;font-weight:400;&quot;&gt;DSConv gồm depthwise 3×3, pointwise 1×1, BN và SiLU.&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:20px;color:#4A6074;font-weight:400;&quot;&gt;Nét đứt nối Lᵢ đến Pᵢ cùng mức. Fuse k hợp nhất k đầu vào.&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="56" y="563" width="926" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="implementation" value="&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;BiFPN tham chiếu EfficientDet [1]. Kết nối bốn mức theo BiFPNLayer trong bifpn_from_fpn.ipynb.&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="678" width="958" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="e_52" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#CAD7E2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="705" as="sourcePoint" />
+            <mxPoint x="1000" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="references" value="&lt;div style=&quot;font-size:15px;line-height:20px;color:#182A3D;font-weight:700;&quot;&gt;Tài liệu tham khảo&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="708" width="950" height="22" as="geometry" />
+        </mxCell>
+        <object id="ref_1" label="&lt;div style=&quot;font-size:15px;line-height:20px;color:#235D95;font-weight:700;&quot;&gt;[1] Tan, Pang và Le · CVPR 2020&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;EfficientDet: Scalable and Efficient Object Detection&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;&lt;/div&gt;" link="https://openaccess.thecvf.com/content_CVPR_2020/html/Tan_EfficientDet_Scalable_and_Efficient_Object_Detection_CVPR_2020_paper.html">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+            <mxGeometry x="40" y="735" width="472" height="60" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="03_ca" name="Coordinate Attention (CA)">
+    <mxGraphModel grid="0" guides="1" arrows="1" page="1" pageWidth="1040" pageHeight="805" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="&lt;div style=&quot;font-size:34px;line-height:39px;color:#006E72;font-weight:700;&quot;&gt;Coordinate Attention (CA)&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="39" y="24" width="963" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="&lt;div style=&quot;font-size:18px;line-height:23px;color:#4A6074;font-weight:400;&quot;&gt;Gom thông tin theo từng trục để giữ tọa độ trên tensor đặc trưng&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="78" width="958" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#CAD7E2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="119" as="sourcePoint" />
+            <mxPoint x="1000" y="119" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#182A3D;font-weight:700;&quot;&gt;Đầu vào  U · C × H × W&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="362" y="142" width="316" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_h" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;Gom theo W · giữ H&lt;/div&gt;&lt;div style=&quot;font-size:17px;line-height:22px;color:#4A6074;font-weight:400;&quot;&gt;z_h = Mean theo W&lt;/div&gt;&lt;div style=&quot;font-size:17px;line-height:22px;color:#4A6074;font-weight:400;&quot;&gt;C × H × 1&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="60" y="225" width="420" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_w" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#006E72;font-weight:700;&quot;&gt;Gom theo H · giữ W&lt;/div&gt;&lt;div style=&quot;font-size:17px;line-height:22px;color:#4A6074;font-weight:400;&quot;&gt;z_w = Mean theo H&lt;/div&gt;&lt;div style=&quot;font-size:17px;line-height:22px;color:#4A6074;font-weight:400;&quot;&gt;C × 1 × W&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="560" y="225" width="420" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="shared" value="&lt;div style=&quot;font-size:19px;line-height:24px;color:#182A3D;font-weight:700;&quot;&gt;Chuyển trục z_w rồi ghép với z_h&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:23px;color:#182A3D;font-weight:700;&quot;&gt;Conv 1×1 → BN → Hardswish&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;M = max(8, floor(C/32)) kênh · tách lại theo H và W&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="249" y="359" width="542" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="map_h" value="&lt;div style=&quot;font-size:19px;line-height:24px;color:#006E72;font-weight:700;&quot;&gt;Nhánh H&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1 → sigmoid → a_h   ·   C × H × 1&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="60" y="474" width="420" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_8" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="U" target="pool_h">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="206" />
+              <mxPoint x="270" y="206" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_9" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;" source="pool_h">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="344" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="270" y="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_10" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="shared" target="map_h">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="456" />
+              <mxPoint x="270" y="456" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_11" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;" source="map_h">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="571" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="270" y="571" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="map_w" value="&lt;div style=&quot;font-size:19px;line-height:24px;color:#006E72;font-weight:700;&quot;&gt;Nhánh W&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1 → sigmoid → a_w   ·   C × 1 × W&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="560" y="474" width="420" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="U" target="pool_w">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="206" />
+              <mxPoint x="770" y="206" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_14" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;" source="pool_w">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="344" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="770" y="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_15" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="shared" target="map_w">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="456" />
+              <mxPoint x="770" y="456" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_16" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;" source="map_w">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="571" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="770" y="571" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" target="shared">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="344" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#006E72;font-weight:700;&quot;&gt;Đầu ra  Y = U × a_h × a_w&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#E2F5F3;strokeColor=#006E72;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="330" y="588" width="380" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_19" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#006E72;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" target="Y">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="571" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=1;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="U" target="Y">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="164.5" />
+              <mxPoint x="1000" y="614" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="input_skip" value="&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:700;&quot;&gt;U&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="927" y="140" width="61" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attention_note" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Hai bản đồ a_h và a_w được nhân theo phần tử với U, có broadcast theo trục.&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="644" width="955" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="implementation" value="&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;Cấu trúc CA theo Hou et al. [1], đối chiếu với CoordinateAttention trong fpn.ipynb.&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="678" width="958" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="e_24" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#CAD7E2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="705" as="sourcePoint" />
+            <mxPoint x="1000" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="references" value="&lt;div style=&quot;font-size:15px;line-height:20px;color:#182A3D;font-weight:700;&quot;&gt;Tài liệu tham khảo&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="708" width="950" height="22" as="geometry" />
+        </mxCell>
+        <object id="ref_1" label="&lt;div style=&quot;font-size:15px;line-height:20px;color:#235D95;font-weight:700;&quot;&gt;[1] Hou et al. · CVPR 2021&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;Coordinate Attention for Efficient Mobile Network Design&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;&lt;/div&gt;" link="https://openaccess.thecvf.com/content/CVPR2021/html/Hou_Coordinate_Attention_for_Efficient_Mobile_Network_Design_CVPR_2021_paper.html">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+            <mxGeometry x="40" y="735" width="472" height="60" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="04_contrast_gated_ca" name="Contrast-Gated Coordinate Attention">
+    <mxGraphModel grid="0" guides="1" arrows="1" page="1" pageWidth="1040" pageHeight="805" pageScale="1" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="&lt;div style=&quot;font-size:34px;line-height:39px;color:#6943A2;font-weight:700;&quot;&gt;Contrast-Gated Coordinate Attention&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="39" y="24" width="963" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="&lt;div style=&quot;font-size:18px;line-height:23px;color:#4A6074;font-weight:400;&quot;&gt;Cải tiến của đề tài · Cổng trộn mean/max và tích chập ngữ cảnh dọc trục&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="78" width="958" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#CAD7E2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="119" as="sourcePoint" />
+            <mxPoint x="1000" y="119" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#182A3D;font-weight:700;&quot;&gt;Đầu vào  U · C × H × W&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="362" y="142" width="316" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_h" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#6943A2;font-weight:700;&quot;&gt;Gom theo W · giữ H&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;u_h = Mean theo W   ·   v_h = Max theo W&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;g_h = σ(b_h + s_h·tanh(v_h − u_h))&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;z_h = u_h + g_h(v_h − u_h)   ·   C × H × 1&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F0EAFB;strokeColor=#6943A2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="60" y="225" width="420" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_w" value="&lt;div style=&quot;font-size:20px;line-height:25px;color:#6943A2;font-weight:700;&quot;&gt;Gom theo H · giữ W&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;u_w = Mean theo H   ·   v_w = Max theo H&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;g_w = σ(b_w + s_w·tanh(v_w − u_w))&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;z_w = u_w + g_w(v_w − u_w)   ·   C × 1 × W&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F0EAFB;strokeColor=#6943A2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="560" y="225" width="420" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="shared" value="&lt;div style=&quot;font-size:19px;line-height:24px;color:#182A3D;font-weight:700;&quot;&gt;Chuyển trục z_w rồi ghép với z_h&lt;/div&gt;&lt;div style=&quot;font-size:18px;line-height:23px;color:#182A3D;font-weight:700;&quot;&gt;Conv 1×1 → BN → Hardswish&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;M = max(8, floor(C/32)) kênh · tách lại theo H và W&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F7FAFC;strokeColor=#CAD7E2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="249" y="359" width="542" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="map_h" value="&lt;div style=&quot;font-size:19px;line-height:24px;color:#6943A2;font-weight:700;&quot;&gt;Nhánh H&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;D_h ← D_h + DWConv1D(D_h, kernel 3)&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1 → sigmoid → a_h   ·   C × H × 1&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F0EAFB;strokeColor=#6943A2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="60" y="474" width="420" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_8" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="U" target="pool_h">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="206" />
+              <mxPoint x="270" y="206" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_9" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;" source="pool_h">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="344" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="270" y="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_10" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="shared" target="map_h">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="456" />
+              <mxPoint x="270" y="456" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_11" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;" source="map_h">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="571" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="270" y="571" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="map_w" value="&lt;div style=&quot;font-size:19px;line-height:24px;color:#6943A2;font-weight:700;&quot;&gt;Nhánh W&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;D_w ← D_w + DWConv1D(D_w, kernel 3)&lt;/div&gt;&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;Conv 1×1 → sigmoid → a_w   ·   C × 1 × W&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F0EAFB;strokeColor=#6943A2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="560" y="474" width="420" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="U" target="pool_w">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="206" />
+              <mxPoint x="770" y="206" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_14" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;" source="pool_w">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="344" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="770" y="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_15" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" source="shared" target="map_w">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="456" />
+              <mxPoint x="770" y="456" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_16" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;exitPerimeter=0;" source="map_w">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="571" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="770" y="571" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" target="shared">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="344" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y" value="&lt;div style=&quot;font-size:21px;line-height:26px;color:#6943A2;font-weight:700;&quot;&gt;Đầu ra  Y = U × a_h × a_w&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=#F0EAFB;strokeColor=#6943A2;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="330" y="588" width="380" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_19" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#6943A2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;entryPerimeter=0;" target="Y">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="571" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" edge="1" parent="1" style="html=1;rounded=0;endArrow=block;strokeColor=#52677A;strokeWidth=1.7;endSize=6;dashed=1;dashPattern=4 4;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" source="U" target="Y">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="164.5" />
+              <mxPoint x="1000" y="614" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="input_skip" value="&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:700;&quot;&gt;U&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="927" y="140" width="61" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attention_note" value="&lt;div style=&quot;font-size:16px;line-height:21px;color:#4A6074;font-weight:400;&quot;&gt;b và s học riêng theo kênh và trục. DWConv1D chạy riêng trên H và W.&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=center;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="644" width="955" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="implementation" value="&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;Contrast-Gated CA thuộc thiết kế của đề tài, dựa trên CA [1] và tham khảo mean/max, ngữ cảnh dọc trục [2].&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="678" width="958" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="e_24" edge="1" parent="1" style="html=1;rounded=0;endArrow=none;strokeColor=#CAD7E2;strokeWidth=1.7;endSize=6;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="705" as="sourcePoint" />
+            <mxPoint x="1000" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="references" value="&lt;div style=&quot;font-size:15px;line-height:20px;color:#182A3D;font-weight:700;&quot;&gt;Tài liệu tham khảo&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="708" width="950" height="22" as="geometry" />
+        </mxCell>
+        <object id="ref_1" label="&lt;div style=&quot;font-size:15px;line-height:20px;color:#235D95;font-weight:700;&quot;&gt;[1] Hou et al. · CVPR 2021&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;Coordinate Attention for Efficient Mobile Network Design&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;&lt;/div&gt;" link="https://openaccess.thecvf.com/content/CVPR2021/html/Hou_Coordinate_Attention_for_Efficient_Mobile_Network_Design_CVPR_2021_paper.html">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+            <mxGeometry x="40" y="735" width="472" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="ref_2" label="&lt;div style=&quot;font-size:15px;line-height:20px;color:#235D95;font-weight:700;&quot;&gt;[2] Jiang et al. · Applied Sciences 2023&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;Hippocampus Segmentation Method Applying Coordinate&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:19px;color:#4A6074;font-weight:400;&quot;&gt;Attention Mechanism and Dynamic Convolution Network&lt;/div&gt;" link="https://doi.org/10.3390/app13137921">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Segoe UI;verticalAlign=middle;align=left;spacing=0;rounded=1;arcSize=10;fillColor=none;strokeColor=none;strokeWidth=1.3;" parent="1" vertex="1">
+            <mxGeometry x="520" y="735" width="472" height="60" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
